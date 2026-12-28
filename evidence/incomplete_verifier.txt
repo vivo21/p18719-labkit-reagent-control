@@ -1,0 +1,74 @@
+mode=incomplete
+temp=/tmp/labkit-verifier-joofWN
+python=D:/ClawHunt/deliverables/p18719-labkit-reagent-control/.venv/Scripts/python.exe
+admin_dsn_env=LABKIT_ADMIN_DSN
+test_database=labkit_verify
+......F...........FF.............FF..........                            [100%]
+================================== FAILURES ===================================
+___________ test_a7_patch_and_submit_are_owner_only_and_draft_only ____________
+verifier\tests\test_a_issuance_flow.py:193: in test_a7_patch_and_submit_are_owner_only_and_draft_only
+    assert_error(foreign_patch, 403, "requester_only")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"draft","note":"非本人修改","created_at":"2026-12-28T23:52:42.133199+08:00","submitted_at":null,"reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":null,"received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"A-N-07","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":2,"issued_qty":0,"remaining_qty":2}],"limit_overrides":[]}
+____ test_c5_issue_body_rejects_overflow_foreign_nonpositive_and_duplicate ____
+verifier\tests\test_c_concurrency_ledger.py:165: in test_c5_issue_body_rejects_overflow_foreign_nonpositive_and_duplicate
+    assert_error(over, 422, "invalid_issue_quantity")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"issued","note":"验证用合成申请","created_at":"2026-12-28T23:52:52.809999+08:00","submitted_at":"2026-12-28T23:52:52.930600+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T23:52:53.024803+08:00","received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"C-N-05V","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":5,"issued_qty":6,"remaining_qty":-1}],"limit_overrides":[]}
+_______ test_c6_reissue_after_issued_and_receive_requires_the_requester _______
+verifier\tests\test_c_concurrency_ledger.py:211: in test_c6_reissue_after_issued_and_receive_requires_the_requester
+    assert_error(receive(client, MEMBER_B, created["id"]), 403, "requester_only")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"received","note":"验证用合成申请","created_at":"2026-12-28T23:52:53.657630+08:00","submitted_at":"2026-12-28T23:52:53.813198+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T23:52:53.903660+08:00","received_at":"2026-12-28T23:52:54.063926+08:00","signed_by":2,"items":[{"id":1,"reagent_id":1,"reagent_code":"C-N-06R","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":3,"issued_qty":3,"remaining_qty":0}],"limit_overrides":[]}
+____________ test_d3_override_roles_scope_quantity_and_uniqueness _____________
+verifier\tests\test_d_limits.py:108: in test_d3_override_roles_scope_quantity_and_uniqueness
+    assert_error(
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":18,"requester_name":"审批人 01","lab_id":1,"lab_name":"合成实验室1","status":"approved","note":"验证用合成申请","created_at":"2026-12-28T23:53:05.597937+08:00","submitted_at":"2026-12-28T23:53:05.734798+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":null,"received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"D-N-03A","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":4,"issued_qty":0,"remaining_qty":4}],"limit_overrides":[{"reagent_id":1,"approved_quantity":5,"approver_id":19,"comment":"验证限量特批","created_at":"2026-12-28T23:53:06.050999+08:00"}]}
+_________ test_d4_override_quantity_caps_cumulative_partial_issuance __________
+verifier\tests\test_d_limits.py:162: in test_d4_override_quantity_caps_cumulative_partial_issuance
+    assert_error(second, 409, "daily_limit_exceeded")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"issued","note":"验证用合成申请","created_at":"2026-12-28T23:53:06.613237+08:00","submitted_at":"2026-12-28T23:53:06.734314+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T23:53:07.050166+08:00","received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"D-N-04","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":8,"issued_qty":8,"remaining_qty":0}],"limit_overrides":[{"reagent_id":1,"approved_quantity":6,"approver_id":18,"comment":"验证限量特批","created_at":"2026-12-28T23:53:06.827949+08:00"}]}
+=========================== short test summary info ===========================
+FAILED verifier\tests\test_a_issuance_flow.py::test_a7_patch_and_submit_are_owner_only_and_draft_only
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c5_issue_body_rejects_overflow_foreign_nonpositive_and_duplicate
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c6_reissue_after_issued_and_receive_requires_the_requester
+FAILED verifier\tests\test_d_limits.py::test_d3_override_roles_scope_quantity_and_uniqueness
+FAILED verifier\tests\test_d_limits.py::test_d4_override_quantity_caps_cumulative_partial_issuance
+5 failed, 40 passed in 57.67s
+=== canonical frontend and E2E ===
+mode=incomplete
+temp=/tmp/labkit-web-verifier-BwXdlz
+node=C:/Users/Hzj/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe
+canonical_web=/d/ClawHunt/deliverables/p18719-labkit-reagent-control/verifier/web/canonical
+=== canonical vitest ===
+
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-BwXdlz/web
+
+ ✓ src/test/App.spec.tsx (10 tests) 598ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  23:53:27
+   Duration  2.86s (transform 174ms, setup 351ms, collect 256ms, tests 598ms, environment 891ms, prepare 196ms)
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial labkit schema
+seeded after reset: {'labs': 6, 'users': 20, 'reagents': 52, 'batches': 120, 'requests': 253, 'ledger': 500}
+=== canonical Playwright Edge E2E ===
+api=http://127.0.0.1:50864 web=http://127.0.0.1:50865
+{"result":"passed","assertions":41,"screenshots":17}
+=== web summary: vitest=0 e2e=0 ===
+=== summary: backend=1 frontend_e2e=0 ===

@@ -1,0 +1,9 @@
+# 种子历史流水重放实测
+
+命令（在 api/ 目录，LABKIT_DATABASE_URL 指向隔离测试库）：python seed.py --reset
+seeded after reset: {'labs': 6, 'users': 20, 'reagents': 52, 'batches': 120, 'requests': 253, 'ledger': 500}
+
+SQL：按 (created_at, id) 对每个批次重放 sum(delta)，与 balance_after 逐行比对
+输出（mismatched_rows|mismatched_batches）：
+0|0
+其他校验：500 行 / 120 批次，按 id 重放为 0 行不匹配，最终 initial_quantity + sum(delta) = quantity 为 0 行不匹配。

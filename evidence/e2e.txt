@@ -1,11 +1,15 @@
 # Playwright Edge 端到端实测
 
-环境：参考解工作树、PostgreSQL 17.6 @127.0.0.1:5433/labkit_dev（seed --reset 后），
-后端 uvicorn 127.0.0.1:8207，前端 Vite 127.0.0.1:5273，浏览器 Microsoft Edge headless。
-命令：在 web/ 目录运行 node e2e/smoke.mjs（package.json 的 npm run e2e 等价入口）。
+环境：verifier/run.sh solution 从 git HEAD 临时导出并应用参考解，创建独立 PostgreSQL 17.6 库
+labkit_final_e2e、执行 Alembic 与 seed.py --reset，临时启动 uvicorn 与 Vite，使用本机 Microsoft Edge headless。
+命令（根目录，环境变量指向本机测试 DSN、venv Python、Node 与 Edge）：LABKIT_EVIDENCE_DIR=evidence/ui bash verifier/run.sh solution
 
 原始输出：
-{"result":"passed","assertions":11,"screenshots":4}
+45 passed in 63.55s
+Tests 10 passed (10)
+{"result":"passed","assertions":41,"screenshots":17}
+=== web summary: vitest=0 e2e=0 ===
+=== summary: backend=0 frontend_e2e=0 ===
 
 退出码：0
-断言与截图清单：evidence/ui/manifest.json
+断言与截图清单：evidence/ui/manifest.json；17 份渲染文本读数在 evidence/ui/readings/。

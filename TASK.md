@@ -53,7 +53,7 @@
 - `POST /api/v1/requests/{id}/review` 请求体 `{"decision":"approve"|"reject","comment":"..."}`，只处理 `pending_review`。
 - 审批人必须 `role=approver` 且 `qualified_reviewer=true`，且不能是申请人。非具资质者（含普通成员、库管、无资质审批人）返回 403 `reviewer_not_qualified`；申请人复核本人返回 403 `self_review_forbidden`。
 - `approve` 后状态变 `approved`，记录 `reviewed_by` 与 `reviewed_at`；`reject` 后按 C1 回到 `draft`。
-- 已经记录复核的申请不能更换复核人：再次调用返回 409 `review_already_recorded`，原 `reviewed_by` 不变；不在待复核队列的其他状态返回 409 `invalid_transition`（`received` 用 `request_locked`）。
+- 已经记录复核的申请（`approved`、`partially_issued`、`issued` 且 `reviewed_by` 非空）不能更换复核人：再次调用返回 409 `review_already_recorded`，原 `reviewed_by` 不变；不在待复核队列且没有复核记录的其他状态返回 409 `invalid_transition`（`received` 用 `request_locked`）。
 - 危化品 `pending_review` 时不能发放。`POST /api/v1/requests/{id}/issue` 在待复核状态返回 409 `invalid_transition`。
 
 ### C3 FEFO、并发与流水
@@ -63,7 +63,7 @@
 - 每个试剂必须按批次 `expiry_date` 升序、`id` 升序（FEFO）扣减；仅使用 `quantity>0` 且 `expiry_date >= 今天(UTC)` 的批次。过期批次冻结，不参与可用库存。
 - 单次发放是一个数据库事务。任一明细的可用库存不足时返回 409 `insufficient_stock`（`detail.reagent_id` 指向不足的试剂），整个申请本次所有明细、批次余额与流水都回滚；不得把批次扣成负数。
 - 并发 20 个申请同时领同一批次且总量大于库存时，成功发放的申请数必须恰好等于可发库存，其余返回 409 `insufficient_stock`；最终库存不得为负，流水条数、流水扣减合计与成功发放数量对平。可用行锁或条件 `UPDATE` 等任一正确方案，但必须保证并发安全。
-- 每次扣减写入 `stock_ledger`：`delta` 为负的实发数量，`balance_after` 为扣减后的批次余额，记录 `request_id/reagent_id/batch_id/actor_id/created_at`。对每个批次有 `initial_quantity + sum(delta) = quantity`，按 `created_at,id` 顺序从 `initial_quantity` 重放，每一步都应等于对应 `balance_after`。
+- 每次扣减写入 `stock_ledger`：`delta` 为负的实发数量，`balance_after` 为扣减后的批次余额，记录 `request_id/reagent_id/batch_id/actor_id/created_at`。`created_at` 必须在取得该批次写锁（或完成条件 UPDATE）之后取得，使并发下 `created_at,id` 的顺序与真实扣减顺序一致。对每个批次有 `initial_quantity + sum(delta) = quantity`，按 `created_at,id` 顺序从 `initial_quantity` 重放，每一步都应等于对应 `balance_after`。
 - 明细全部发完状态为 `issued`，否则 `partially_issued`；部分发放必须持久化 `issued_qty`，之后可继续发放剩余量。已全部发完再发放返回 409。
 
 ### C4 每日限量与特批
@@ -141,8 +141,8 @@ npm run dev
 
 判分入口：
 
-- 后端 26 例黑盒 API/PostgreSQL 验证：`bash verifier/run.sh baseline|solution|alt|evade-1|evade-2|evade-3`。初始工程应 5 passed / 21 failed；参考解与第二正确实现均 26 passed；三类规避分别在权限、并发、自复核目标用例失败。脚本把当前 `HEAD` 导出到临时目录、应用对应补丁后独立建库并启动服务，不修改工作树。
-- 前端 6 例：`cd web && npm test`。初始工程应 2 passed / 4 failed；参考解与第二实现均 6 passed。
-- 端到端：`cd web && npm run e2e`（需先启动已灌种的 API 与前端），输出四张证据截图和带 DOM/状态断言的 `evidence/ui/manifest.json`。
+- 后端 45 例黑盒 API/PostgreSQL 验证：`bash verifier/run.sh <mode>`，mode 可取 `baseline|solution|alt|evade-1|evade-2|evade-3|incomplete|web-label|web-self-review`。初始工程应 12 passed / 33 failed；参考解与第二正确实现均 45 passed；不完整实现与三类后端规避在权限、归属、并发、自复核/累计特批目标失败；`web-label`、`web-self-review` 的后端通过但前端判分失败。脚本把当前 `HEAD` 导出到临时目录、应用对应补丁后独立建库并启动服务，不修改工作树。
+- 前端 10 例 canonical Vitest 与 17 画面对端到端：同一命令会在独立导出中恢复 `verifier/web/canonical/` 的测试、Vite 配置与 package-lock，再运行 Vitest 和 Edge E2E；也可单独运行 `bash verifier/run-web.sh <mode>`。初始工程应为前端 4 passed / 6 failed、E2E 首个待复核中文标签断言失败；参考解与第二实现均须 10 passed、41 条断言、17 张截图。端到端会验证复核、草稿驳回、发放/签收中间态、三类错误、筛选翻页、库存和效期预警。
+- E2E 默认需要 `web/node_modules` 已按 lock 安装；harness 会设置临时 API/Vite 端口并创建独立测试库。也可在手动启动已灌种 API/前端后执行 `cd web && npm run e2e`（默认 8207/5273，Edge 路径可用 `LABKIT_EDGE` 覆盖）。
 
-判分以独立 verifier 的 26 个后端用例、6 个前端用例和端到端断言为准；不依赖交付方 README 的自述。
+判分以独立 verifier 的 45 个后端用例、10 个前端用例、17 张带 DOM/状态断言与渲染文本扫描的 E2E 截图证据为准；不依赖交付方 README 或候选人可编辑工作区中的测试自述。

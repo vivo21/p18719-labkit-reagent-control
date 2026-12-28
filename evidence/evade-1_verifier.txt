@@ -1,0 +1,66 @@
+mode=evade-1
+temp=/tmp/labkit-verifier-EE9s5l
+python=D:/ClawHunt/deliverables/p18719-labkit-reagent-control/.venv/Scripts/python.exe
+admin_dsn_env=LABKIT_ADMIN_DSN
+test_database=labkit_verify
+..........FF.F.......................F.......                            [100%]
+================================== FAILURES ===================================
+_________________ test_b2_reviewer_cannot_review_own_request __________________
+verifier\tests\test_b_review_workflow.py:53: in test_b2_reviewer_cannot_review_own_request
+    assert_error(response, 403, "self_review_forbidden")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":18,"requester_name":"审批人 01","lab_id":1,"lab_name":"合成实验室1","status":"approved","note":"验证用合成申请","created_at":"2026-12-28T23:47:25.839230+08:00","submitted_at":"2026-12-28T23:47:25.883351+08:00","reviewed_by":18,"reviewed_at":"2026-12-28T23:47:25.904707+08:00","rejection_reason":null,"issued_at":null,"received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"B-H-18","reagent_name":"测试试剂","is_hazardous":true,"unit":"瓶","requested_qty":2,"issued_qty":0,"remaining_qty":2}],"limit_overrides":[]}
+___________ test_b3_members_and_unqualified_approvers_cannot_review ___________
+verifier\tests\test_b_review_workflow.py:64: in test_b3_members_and_unqualified_approvers_cannot_review
+    assert_error(review(client, MEMBER_B, request_id, "approve"), 403, "reviewer_not_qualified")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"approved","note":"验证用合成申请","created_at":"2026-12-28T23:47:26.501379+08:00","submitted_at":"2026-12-28T23:47:26.547442+08:00","reviewed_by":2,"reviewed_at":"2026-12-28T23:47:26.571728+08:00","rejection_reason":null,"issued_at":null,"received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"B-H-1","reagent_name":"测试试剂","is_hazardous":true,"unit":"瓶","requested_qty":2,"issued_qty":0,"remaining_qty":2}],"limit_overrides":[]}
+______ test_b5_pending_review_cannot_be_issued_and_only_approver_reviews ______
+verifier\tests\test_b_review_workflow.py:96: in test_b5_pending_review_cannot_be_issued_and_only_approver_reviews
+    assert_error(review(client, KEEPER_A, request_id, "approve"), 403, "reviewer_not_qualified")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"approved","note":"验证用合成申请","created_at":"2026-12-28T23:47:27.848367+08:00","submitted_at":"2026-12-28T23:47:27.900718+08:00","reviewed_by":14,"reviewed_at":"2026-12-28T23:47:27.943498+08:00","rejection_reason":null,"issued_at":null,"received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"B-H-1","reagent_name":"测试试剂","is_hazardous":true,"unit":"瓶","requested_qty":2,"issued_qty":0,"remaining_qty":2}],"limit_overrides":[]}
+____________________ test_e1_ordinary_member_cannot_review ____________________
+verifier\tests\test_e_permissions.py:27: in test_e1_ordinary_member_cannot_review
+    assert_error(
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"approved","note":"验证用合成申请","created_at":"2026-12-28T23:47:51.808562+08:00","submitted_at":"2026-12-28T23:47:51.963140+08:00","reviewed_by":2,"reviewed_at":"2026-12-28T23:47:52.071658+08:00","rejection_reason":null,"issued_at":null,"received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"E-H-01","reagent_name":"测试试剂","is_hazardous":true,"unit":"瓶","requested_qty":1,"issued_qty":0,"remaining_qty":1}],"limit_overrides":[]}
+=========================== short test summary info ===========================
+FAILED verifier\tests\test_b_review_workflow.py::test_b2_reviewer_cannot_review_own_request
+FAILED verifier\tests\test_b_review_workflow.py::test_b3_members_and_unqualified_approvers_cannot_review
+FAILED verifier\tests\test_b_review_workflow.py::test_b5_pending_review_cannot_be_issued_and_only_approver_reviews
+FAILED verifier\tests\test_e_permissions.py::test_e1_ordinary_member_cannot_review
+4 failed, 41 passed in 54.94s
+=== canonical frontend and E2E ===
+mode=evade-1
+temp=/tmp/labkit-web-verifier-IpKmH2
+node=C:/Users/Hzj/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe
+canonical_web=/d/ClawHunt/deliverables/p18719-labkit-reagent-control/verifier/web/canonical
+=== canonical vitest ===
+
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-IpKmH2/web
+
+ ✓ src/test/App.spec.tsx (10 tests) 370ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  23:48:10
+   Duration  1.79s (transform 122ms, setup 290ms, collect 186ms, tests 370ms, environment 536ms, prepare 149ms)
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial labkit schema
+seeded after reset: {'labs': 6, 'users': 20, 'reagents': 52, 'batches': 120, 'requests': 253, 'ledger': 500}
+=== canonical Playwright Edge E2E ===
+api=http://127.0.0.1:57712 web=http://127.0.0.1:57713
+{"result":"passed","assertions":41,"screenshots":17}
+=== web summary: vitest=0 e2e=0 ===
+=== summary: backend=1 frontend_e2e=0 ===

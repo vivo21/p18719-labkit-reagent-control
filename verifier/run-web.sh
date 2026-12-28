@@ -159,7 +159,14 @@ if [ "${LABKIT_RUN_E2E:-1}" != "0" ]; then
     exit 1
   fi
 
-  EVIDENCE_OUT="${LABKIT_EVIDENCE_DIR:-$TMP/evidence/ui}"
+  if [ -n "${LABKIT_EVIDENCE_DIR:-}" ]; then
+    case "$LABKIT_EVIDENCE_DIR" in
+      /*|[A-Za-z]:*) EVIDENCE_OUT="$LABKIT_EVIDENCE_DIR" ;;
+      *) EVIDENCE_OUT="$ROOT/$LABKIT_EVIDENCE_DIR" ;;
+    esac
+  else
+    EVIDENCE_OUT="$TMP/evidence/ui"
+  fi
   mkdir -p "$EVIDENCE_OUT"
   echo "=== canonical Playwright Edge E2E ==="
   echo "api=http://127.0.0.1:$API_PORT web=http://127.0.0.1:$WEB_PORT"

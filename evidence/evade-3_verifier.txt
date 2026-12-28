@@ -1,0 +1,42 @@
+mode=evade-3
+temp=/tmp/labkit-verifier-t0qqTa
+python=D:/ClawHunt/deliverables/p18719-labkit-reagent-control/.venv/Scripts/python.exe
+admin_dsn_env=LABKIT_ADMIN_DSN
+test_database=labkit_verify
+..........F..................................                            [100%]
+================================== FAILURES ===================================
+_________________ test_b2_reviewer_cannot_review_own_request __________________
+verifier\tests\test_b_review_workflow.py:53: in test_b2_reviewer_cannot_review_own_request
+    assert_error(response, 403, "self_review_forbidden")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":18,"requester_name":"审批人 01","lab_id":1,"lab_name":"合成实验室1","status":"approved","note":"验证用合成申请","created_at":"2026-12-28T23:51:15.199711+08:00","submitted_at":"2026-12-28T23:51:15.249383+08:00","reviewed_by":18,"reviewed_at":"2026-12-28T23:51:15.270279+08:00","rejection_reason":null,"issued_at":null,"received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"B-H-18","reagent_name":"测试试剂","is_hazardous":true,"unit":"瓶","requested_qty":2,"issued_qty":0,"remaining_qty":2}],"limit_overrides":[]}
+=========================== short test summary info ===========================
+FAILED verifier\tests\test_b_review_workflow.py::test_b2_reviewer_cannot_review_own_request
+1 failed, 44 passed in 54.87s
+=== canonical frontend and E2E ===
+mode=evade-3
+temp=/tmp/labkit-web-verifier-FwC29O
+node=C:/Users/Hzj/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe
+canonical_web=/d/ClawHunt/deliverables/p18719-labkit-reagent-control/verifier/web/canonical
+=== canonical vitest ===
+
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-FwC29O/web
+
+ ✓ src/test/App.spec.tsx (10 tests) 365ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  23:51:59
+   Duration  1.70s (transform 134ms, setup 266ms, collect 199ms, tests 365ms, environment 477ms, prepare 111ms)
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial labkit schema
+seeded after reset: {'labs': 6, 'users': 20, 'reagents': 52, 'batches': 120, 'requests': 253, 'ledger': 500}
+=== canonical Playwright Edge E2E ===
+api=http://127.0.0.1:58983 web=http://127.0.0.1:58984
+{"result":"passed","assertions":41,"screenshots":17}
+=== web summary: vitest=0 e2e=0 ===
+=== summary: backend=1 frontend_e2e=0 ===

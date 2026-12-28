@@ -1,6 +1,7 @@
 {
-  "generated_at": "2026-12-28T14:40:31.792Z",
-  "web_base": "http://127.0.0.1:5273",
+  "generated_at": "2026-12-28T16:01:01.315Z",
+  "web_base": "http://127.0.0.1:50293",
+  "api_base": "http://127.0.0.1:50292",
   "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
   "viewport": {
     "width": 1440,
@@ -13,22 +14,77 @@
       "detail": ""
     },
     {
-      "name": "待复核单显示正确文案",
+      "name": "渲染文本无拉丁文案：01-request-list-main.png",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "复核通过后队列清空",
+      "name": "待复核单显示待复核",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "库存看板含危化品行",
+      "name": "渲染文本无拉丁文案：02-review-pending.png",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "效期预警含紧急等级",
+      "name": "本人复核卡片显示禁止提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "本人复核卡片无通过按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：03-review-self-blocked.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "普通成员看到仅具资质提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "普通成员无复核按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：04-review-nonqualified.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "审批人 18 驳回成员 2 的危化品申请",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "审批人 19 通过他人申请并驳回审批人 18 的本人申请",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：05-review-empty-after-actions.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "被驳回申请显示草稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "被驳回申请保留驳回原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：06-draft-rejected.png",
       "ok": true,
       "detail": ""
     },
@@ -38,12 +94,17 @@
       "detail": ""
     },
     {
-      "name": "普通试剂提交后为待发放",
+      "name": "渲染文本无拉丁文案：07-approved-awaiting-issue.png",
       "ok": true,
       "detail": ""
     },
     {
       "name": "库管发放后状态为已发放",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：08-issued-awaiting-receipt.png",
       "ok": true,
       "detail": ""
     },
@@ -58,39 +119,271 @@
       "detail": ""
     },
     {
-      "name": "四张截图哈希互不相同",
+      "name": "渲染文本无拉丁文案：09-request-received-locked.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "部分发放状态显示部分发放",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "部分发放卡片显示已发数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：10-request-partially-issued.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每日限量错误显示特批指引",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：11-error-daily-limit.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库存不足错误显示可用库存不足",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：12-error-insufficient-stock.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "签收后陈旧发放操作显示申请已锁定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：13-error-request-locked.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "状态筛选切换到已签收",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：14-filter-received.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分页下一页切换成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：15-page-2.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：16-inventory.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "渲染文本无拉丁文案：17-expiry-alerts.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "十七张截图哈希互不相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "十七张截图各有渲染文本读数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每个读数文件记录拉丁词扫描结果",
       "ok": true,
       "detail": ""
     }
   ],
   "screenshots": [
     {
-      "file": "evidence/ui/02-review-pending.png",
-      "caption": "审批人 18 打开复核台：危化品申请处于待复核，显示通过与驳回",
-      "width": 1440,
-      "height": 1000,
-      "sha256": "5d076c1ff9bc770760f768285bc3949db7f40e90e6b5b8b32a68f53c170296be"
-    },
-    {
-      "file": "evidence/ui/03-inventory.png",
-      "caption": "库存看板：52 种试剂、120 个批次的可用量与过期量",
-      "width": 1440,
-      "height": 2867,
-      "sha256": "62893faf5f3c26dc8612b9fba3f47c770e8da12ff21acab9d38d48c0e95c54fe"
-    },
-    {
-      "file": "evidence/ui/04-expiry-alerts.png",
-      "caption": "效期预警：三十天内到期批次，七天内标为紧急",
-      "width": 1440,
-      "height": 1998,
-      "sha256": "66fb1d1529b5a9af01a3125914ce242357eb9ea74ab61a70c7a96c1c973d24d8"
-    },
-    {
-      "file": "evidence/ui/01-request-flow-received.png",
-      "caption": "申请人 1 的领用申请完成草稿、提交、库管发放与签收，签收后操作锁定",
+      "file": "evidence/ui/01-request-list-main.png",
+      "caption": "主视图：成员 1 的领用申请列表，含状态筛选、分页与草稿表单",
       "width": 1440,
       "height": 1232,
-      "sha256": "833b022f5243a8acc017840ca890b23a3fd93eac52544cd9771c9f1a53e52f89"
+      "sha256": "d189214eb9dfe2646684478eafe504ccb213df79b8d53e74f61bed7135fa93c2",
+      "rendered_text_file": "evidence/ui/readings/01-request-list-main.txt",
+      "rendered_text_sha256": "86098bb648586b499fc15bb849981482c53889459f68c8ac7204e63b3bfdc9f7",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/02-review-pending.png",
+      "caption": "审批人 18 打开复核台：成员 2 的危化品申请处于待复核，显示通过与驳回",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "5d076c1ff9bc770760f768285bc3949db7f40e90e6b5b8b32a68f53c170296be",
+      "rendered_text_file": "evidence/ui/readings/02-review-pending.txt",
+      "rendered_text_sha256": "6bfe9fa9c794cdca92c75fa7a2f4277709aa292f532b88958af51cd26cdb0150",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/03-review-self-blocked.png",
+      "caption": "审批人 18 查看本人提交的危化品：显示不能复核本人申请且无操作按钮",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "3d5cc80b751fd43a0fb13ba3931aa771570ef9bbd8c07bddd12fc3dca5018a27",
+      "rendered_text_file": "evidence/ui/readings/03-review-self-blocked.txt",
+      "rendered_text_sha256": "455a95c4ceaa5e50c133f0fc49583a6cad538c68e235bbbb205ab24da3bf849f",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/04-review-nonqualified.png",
+      "caption": "成员 4 查看复核台：显示仅具资质审批人可复核且不渲染按钮",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "2256053a3a5d381050eb4e07eff401ed0f2439c041597c974cd29fc37c151584",
+      "rendered_text_file": "evidence/ui/readings/04-review-nonqualified.txt",
+      "rendered_text_sha256": "965508913583fd620591e14a8a1e7393fe9d8d774dbd4c873e9e684b92f185f9",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/05-review-empty-after-actions.png",
+      "caption": "审批人 18 的复核台结束态：通过/驳回后队列为空，显示暂无待复核申请",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "96fb9f9a1e30f9a9c0ea938f979bad890fe5e267cd8bfc18ba4b8f1f80791d2e",
+      "rendered_text_file": "evidence/ui/readings/05-review-empty-after-actions.txt",
+      "rendered_text_sha256": "928be3e2e32ccda599d70f7b23edacaefe001b8947fffa58d5068d43701e5ae5",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/06-draft-rejected.png",
+      "caption": "成员 2 的申请被驳回后回到草稿，保留驳回原因并可重新提交",
+      "width": 1440,
+      "height": 1318,
+      "sha256": "96354fe4b10926e4ca49b916bc85bafd3525fedf13f38b7dec3a538098c28f2b",
+      "rendered_text_file": "evidence/ui/readings/06-draft-rejected.txt",
+      "rendered_text_sha256": "7b45f481e4f41770c007a5d559ddd31b399ade0a2e5d5701c44b05236777309d",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/07-approved-awaiting-issue.png",
+      "caption": "成员 1 提交普通试剂申请后进入待发放，等待库管处理",
+      "width": 1440,
+      "height": 1279,
+      "sha256": "11e5cebb03b11e72a216c9ccb813184b2743f85c544ea3a7a86025f1f2df1335",
+      "rendered_text_file": "evidence/ui/readings/07-approved-awaiting-issue.txt",
+      "rendered_text_sha256": "a2b63b1381c7c30fc325d7ceb678478f58b117d6e8d16c5352bbee1b2aaacb59",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/08-issued-awaiting-receipt.png",
+      "caption": "成员 1 查看已发放申请：状态为已发放，出现签收按钮",
+      "width": 1440,
+      "height": 1318,
+      "sha256": "e105b66c3f4c20329ad577a632334d1b7111c505f91b94f37312d4b5e0e97659",
+      "rendered_text_file": "evidence/ui/readings/08-issued-awaiting-receipt.txt",
+      "rendered_text_sha256": "c9a4ccd594e297f86375ccfd0ff24ec9f68b0e15ea9aecdf3f92fd0ecdfe48b5",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/09-request-received-locked.png",
+      "caption": "成员 1 签收后的结束态：已签收且无任何后续操作按钮",
+      "width": 1440,
+      "height": 1279,
+      "sha256": "15444945df489c416ff8af238663afe139745421c56113dd2c982cea9e987a96",
+      "rendered_text_file": "evidence/ui/readings/09-request-received-locked.txt",
+      "rendered_text_sha256": "5c4fd8e8740d8da5c2c7498e1389a9dde726a499ac65b534247c0ebebdedf94e",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/10-request-partially-issued.png",
+      "caption": "成员 1 查看部分发放申请：状态为部分发放，已发 1 瓶/申请 3 瓶",
+      "width": 1440,
+      "height": 1236,
+      "sha256": "62e1fada3f906355b2d0491617aa389f943366f8339b0f08a2bcb7644af03489",
+      "rendered_text_file": "evidence/ui/readings/10-request-partially-issued.txt",
+      "rendered_text_sha256": "67a11fe3eeefaef6a1bb98b2e7837c61642d201e85c6d46bd485fbe764e02437",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/11-error-daily-limit.png",
+      "caption": "库管 14 发放超每日限量申请被拒：错误提示超过每日限量，需特批",
+      "width": 1440,
+      "height": 1410,
+      "sha256": "6d8b43e467924bdb9ca06c0a708b0032a0c222b45b02bc053c8d3b7120a98f6b",
+      "rendered_text_file": "evidence/ui/readings/11-error-daily-limit.txt",
+      "rendered_text_sha256": "312d85fc5c3c2b38690199aeea991eb26efc5f3fa95ec8ae5bfdd1f920a10b13",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/12-error-insufficient-stock.png",
+      "caption": "库管 14 发放库存不足申请被拒：错误提示可用库存不足",
+      "width": 1440,
+      "height": 1289,
+      "sha256": "42ca84e34af3210ab440999ee0aba2f6fe1389a492cbc43f7caf56168e298993",
+      "rendered_text_file": "evidence/ui/readings/12-error-insufficient-stock.txt",
+      "rendered_text_sha256": "2561f683d166188e8049da5f200b3e40c914fc92d8e97ca1c25315201a9318a4",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/13-error-request-locked.png",
+      "caption": "库管 14 在申请被签收后点旧发放按钮：错误提示申请已锁定",
+      "width": 1440,
+      "height": 1328,
+      "sha256": "826f904da14ba5b9cfd6421aa3abd45db457774d7bdcc9cfb3bd9f7e87e7b00c",
+      "rendered_text_file": "evidence/ui/readings/13-error-request-locked.txt",
+      "rendered_text_sha256": "f9ebbc20ff1d048db8eb9ac733f68df8ea6532a5e8c2966ba8863771321a135d",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/14-filter-received.png",
+      "caption": "成员 1 将状态筛选切换到已签收：仅显示已在签收终态的两条申请",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "87bd76643856043d24554e1134be8e9291ba76bab6c67928b83d51fb2d544b4d",
+      "rendered_text_file": "evidence/ui/readings/14-filter-received.txt",
+      "rendered_text_sha256": "477814761f5724d9462037df2fe28f16e18214cc952d68b02567fcf85bd31cc0",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/15-page-2.png",
+      "caption": "成员 1 的全状态申请列表：点击下一页后显示第 2 页",
+      "width": 1440,
+      "height": 1193,
+      "sha256": "e2942959ba512daef2c171a211b3b1ee6ab9be2668306a811bee5f7c5f0642b0",
+      "rendered_text_file": "evidence/ui/readings/15-page-2.txt",
+      "rendered_text_sha256": "aedb83d404c6218a844a98b446ee1c3ff2f2c41ab753f390d86bdfba751c5648",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/16-inventory.png",
+      "caption": "库存看板：52 种试剂、120 个批次的可用量、过期量与批次明细",
+      "width": 1440,
+      "height": 2867,
+      "sha256": "9ea14e9c6d075bad6e49facd5e71ef1d1add99307371b1218a7a34b956e0ff1d",
+      "rendered_text_file": "evidence/ui/readings/16-inventory.txt",
+      "rendered_text_sha256": "1048658d88445c1285454b948cf525dd91e276f8250b3e2affcf3fa7dab0457a",
+      "latin_words": []
+    },
+    {
+      "file": "evidence/ui/17-expiry-alerts.png",
+      "caption": "效期预警：三十天内到期批次，七天内标为紧急、其余标为关注",
+      "width": 1440,
+      "height": 1998,
+      "sha256": "6e87437b4ed31af2ff8a5dc1d039f642f93622fb1adc8848f70b7c46d2393fea",
+      "rendered_text_file": "evidence/ui/readings/17-expiry-alerts.txt",
+      "rendered_text_sha256": "0c439ae33cc5ccd5b5da6beb3a27f0ce4887581675b71ae0e9790245b7b7ea9f",
+      "latin_words": []
     }
   ],
   "result": "passed"

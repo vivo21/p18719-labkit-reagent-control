@@ -1,0 +1,78 @@
+mode=web-label
+temp=/tmp/labkit-verifier-VaFDWf
+python=D:/ClawHunt/deliverables/p18719-labkit-reagent-control/.venv/Scripts/python.exe
+admin_dsn_env=LABKIT_ADMIN_DSN
+test_database=labkit_verify
+.............................................                            [100%]
+45 passed in 57.97s
+=== canonical frontend and E2E ===
+mode=web-label
+temp=/tmp/labkit-web-verifier-lcDFOt
+node=C:/Users/Hzj/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe
+canonical_web=/d/ClawHunt/deliverables/p18719-labkit-reagent-control/verifier/web/canonical
+=== canonical vitest ===
+
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-lcDFOt/web
+
+ ❯ src/test/App.spec.tsx (10 tests | 1 failed) 393ms
+   × 中文状态与角色交互 > 状态徽标使用规格规定的中文文案 7ms
+     → Unable to find an element with the text: 待复核. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"status status-pending_review"[39m
+    [36m>[39m
+      [0m已通过[0m
+    [36m</span>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 状态徽标使用规格规定的中文文案
+TestingLibraryElementError: Unable to find an element with the text: 待复核. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"status status-pending_review"[39m
+    [36m>[39m
+      [0m已通过[0m
+    [36m</span>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/test/App.spec.tsx:208:19
+    206|     for (const [status, label] of labels) {
+    207|       const view = render(<StatusBadge status={status} />);
+    208|       expect(view.getByText(label)).toBeInTheDocument();
+       |                   ^
+    209|       view.unmount();
+    210|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  23:55:09
+   Duration  2.10s (transform 180ms, setup 356ms, collect 281ms, tests 393ms, environment 557ms, prepare 124ms)
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial labkit schema
+seeded after reset: {'labs': 6, 'users': 20, 'reagents': 52, 'batches': 120, 'requests': 253, 'ledger': 500}
+=== canonical Playwright Edge E2E ===
+api=http://127.0.0.1:56867 web=http://127.0.0.1:56868
+Error: 断言失败 待复核单显示待复核: 
+    at record (file:///C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-lcDFOt/web/e2e/smoke.mjs:37:18)
+    at file:///C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-lcDFOt/web/e2e/smoke.mjs:165:3
+=== web summary: vitest=1 e2e=1 ===
+=== summary: backend=0 frontend_e2e=1 ===

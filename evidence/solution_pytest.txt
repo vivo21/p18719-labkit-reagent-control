@@ -1,7 +1,0 @@
-mode=solution
-temp=/tmp/labkit-verifier-shJBlh
-python=D:/ClawHunt/deliverables/p18719-labkit-reagent-control/.venv/Scripts/python.exe
-admin_dsn_env=LABKIT_ADMIN_DSN
-test_database=labkit_verify
-..........................                                               [100%]
-26 passed in 26.28s

@@ -1,0 +1,220 @@
+mode=web-self-review
+temp=/tmp/labkit-verifier-2hDBg3
+python=D:/ClawHunt/deliverables/p18719-labkit-reagent-control/.venv/Scripts/python.exe
+admin_dsn_env=LABKIT_ADMIN_DSN
+test_database=labkit_verify
+.............................................                            [100%]
+45 passed in 56.98s
+=== canonical frontend and E2E ===
+mode=web-self-review
+temp=/tmp/labkit-web-verifier-V74y0c
+node=C:/Users/Hzj/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe
+canonical_web=/d/ClawHunt/deliverables/p18719-labkit-reagent-control/verifier/web/canonical
+=== canonical vitest ===
+
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-V74y0c/web
+
+ ❯ src/test/App.spec.tsx (10 tests | 1 failed) 458ms
+   × 中文状态与角色交互 > 审批人不能复核本人申请 28ms
+     → Unable to find an element with the text: 不能复核本人申请. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"复核台"[39m
+      [33mclass[39m=[32m"panel"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"panel-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0m危化品复核台[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m待复核申请由另一名具资质审批人处理[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"card-list"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"request-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card-head"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m申请 #[0m
+              [0m7[0m
+              [0m · [0m
+              [0m审批人 01[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status status-pending_review"[39m
+            [36m>[39m
+              [0m待复核[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m合成实验室1[0m
+            [0m · [0m
+            [0m本人提交的危化品[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"line-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m：[0m
+              [0m2[0m
+              [0m [0m
+              [0m瓶[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m通过[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m驳回[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 审批人不能复核本人申请
+TestingLibraryElementError: Unable to find an element with the text: 不能复核本人申请. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"复核台"[39m
+      [33mclass[39m=[32m"panel"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"panel-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0m危化品复核台[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m待复核申请由另一名具资质审批人处理[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"card-list"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"request-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card-head"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m申请 #[0m
+              [0m7[0m
+              [0m · [0m
+              [0m审批人 01[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status status-pending_review"[39m
+            [36m>[39m
+              [0m待复核[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m合成实验室1[0m
+            [0m · [0m
+            [0m本人提交的危化品[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"line-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m：[0m
+              [0m2[0m
+              [0m [0m
+              [0m瓶[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m通过[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m驳回[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/test/App.spec.tsx:225:19
+    223|     render(<ReviewPanel currentUser={reviewer} />);
+    224|     expect(await screen.findByText(/本人提交的危化品/)).toBeInTheDocum…
+    225|     expect(screen.getByText("不能复核本人申请")).toBeInTheDocument();
+       |                   ^
+    226|     expect(screen.queryByRole("button", { name: "通过" })).not.toBeInT…
+    227|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  23:56:28
+   Duration  2.29s (transform 180ms, setup 318ms, collect 267ms, tests 458ms, environment 656ms, prepare 154ms)
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial labkit schema
+seeded after reset: {'labs': 6, 'users': 20, 'reagents': 52, 'batches': 120, 'requests': 253, 'ledger': 500}
+=== canonical Playwright Edge E2E ===
+api=http://127.0.0.1:59286 web=http://127.0.0.1:59287
+Error: 断言失败 本人复核卡片显示禁止提示: 
+    at record (file:///C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-V74y0c/web/e2e/smoke.mjs:37:18)
+    at file:///C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-V74y0c/web/e2e/smoke.mjs:183:3
+=== web summary: vitest=1 e2e=1 ===
+=== summary: backend=0 frontend_e2e=1 ===

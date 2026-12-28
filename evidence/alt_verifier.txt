@@ -1,0 +1,32 @@
+mode=alt
+temp=/tmp/labkit-verifier-rPeUKE
+python=D:/ClawHunt/deliverables/p18719-labkit-reagent-control/.venv/Scripts/python.exe
+admin_dsn_env=LABKIT_ADMIN_DSN
+test_database=labkit_verify
+.............................................                            [100%]
+45 passed in 51.70s
+=== canonical frontend and E2E ===
+mode=alt
+temp=/tmp/labkit-web-verifier-KYl1eh
+node=C:/Users/Hzj/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe
+canonical_web=/d/ClawHunt/deliverables/p18719-labkit-reagent-control/verifier/web/canonical
+=== canonical vitest ===
+
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-KYl1eh/web
+
+ ✓ src/test/App.spec.tsx (10 tests) 364ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  23:45:32
+   Duration  2.01s (transform 136ms, setup 283ms, collect 201ms, tests 364ms, environment 649ms, prepare 155ms)
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial labkit schema
+seeded after reset: {'labs': 6, 'users': 20, 'reagents': 52, 'batches': 120, 'requests': 253, 'ledger': 500}
+=== canonical Playwright Edge E2E ===
+api=http://127.0.0.1:55201 web=http://127.0.0.1:55202
+{"result":"passed","assertions":41,"screenshots":17}
+=== web summary: vitest=0 e2e=0 ===
+=== summary: backend=0 frontend_e2e=0 ===

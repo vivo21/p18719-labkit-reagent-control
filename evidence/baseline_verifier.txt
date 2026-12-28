@@ -1,14 +1,305 @@
-[WARN] The store at C:\Users\Hzj\AppData\Local\pnpm\store\v11 is not used because packages cannot be hard linked from it into this project. Using the store at D:\.pnpm-store\v11 instead. Set storeDir to choose the store.
-✓ Lockfile passes supply-chain policies (verified 22m ago)
-Lockfile is up to date, resolution step is skipped
-Already up to date
+mode=baseline
+temp=/tmp/labkit-verifier-1a2OIz
+python=D:/ClawHunt/deliverables/p18719-labkit-reagent-control/.venv/Scripts/python.exe
+admin_dsn_env=LABKIT_ADMIN_DSN
+test_database=labkit_verify
+..F.FF..FFFFFFFFFFFFFFFFFFFFFFFFFFFF.F..F....                            [100%]
+================================== FAILURES ===================================
+_______________ test_a3_hazardous_submit_enters_pending_review ________________
+verifier\tests\test_a_issuance_flow.py:86: in test_a3_hazardous_submit_enters_pending_review
+    assert body["status"] == "pending_review"
+E   AssertionError: assert 'approved' == 'pending_review'
+E     
+E     - pending_review
+E     + approved
+______ test_a5_rejected_request_returns_to_draft_and_can_be_resubmitted _______
+verifier\tests\test_a_issuance_flow.py:118: in test_a5_rejected_request_returns_to_draft_and_can_be_resubmitted
+    assert rejected_body["status"] == "draft"
+E   AssertionError: assert 'rejected' == 'draft'
+E     
+E     - draft
+E     + rejected
+____________ test_a6_received_request_is_locked_for_every_mutation ____________
+verifier\tests\test_a_issuance_flow.py:162: in test_a6_received_request_is_locked_for_every_mutation
+    assert_error(patch_response, 409, "request_locked")
+verifier\tests\support.py:206: in assert_error
+    assert detail.get("code") == code, body
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {'detail': {'code': 'invalid_transition', 'message': '只有草稿可以修改'}}
+____ test_a9_reject_with_blank_comment_keeps_nonempty_reason_and_resubmits ____
+verifier\tests\test_a_issuance_flow.py:259: in test_a9_reject_with_blank_comment_keeps_nonempty_reason_and_resubmits
+    assert body["status"] == "draft"
+E   AssertionError: assert 'rejected' == 'draft'
+E     
+E     - draft
+E     + rejected
+_______ test_b1_qualified_independent_reviewer_enables_hazardous_issue ________
+verifier\tests\test_b_review_workflow.py:37: in test_b1_qualified_independent_reviewer_enables_hazardous_issue
+    request_id, _ = _pending_hazardous(client, db)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\test_b_review_workflow.py:29: in _pending_hazardous
+    assert get_request(client, actor, created["id"])["status"] == "pending_review"
+E   AssertionError: assert 'approved' == 'pending_review'
+E     
+E     - pending_review
+E     + approved
+_________________ test_b2_reviewer_cannot_review_own_request __________________
+verifier\tests\test_b_review_workflow.py:51: in test_b2_reviewer_cannot_review_own_request
+    request_id, _ = _pending_hazardous(client, db, APPROVER_A)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\test_b_review_workflow.py:29: in _pending_hazardous
+    assert get_request(client, actor, created["id"])["status"] == "pending_review"
+E   AssertionError: assert 'approved' == 'pending_review'
+E     
+E     - pending_review
+E     + approved
+___________ test_b3_members_and_unqualified_approvers_cannot_review ___________
+verifier\tests\test_b_review_workflow.py:63: in test_b3_members_and_unqualified_approvers_cannot_review
+    request_id, _ = _pending_hazardous(client, db)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\test_b_review_workflow.py:29: in _pending_hazardous
+    assert get_request(client, actor, created["id"])["status"] == "pending_review"
+E   AssertionError: assert 'approved' == 'pending_review'
+E     
+E     - pending_review
+E     + approved
+_________________ test_b4_recorded_review_cannot_be_replaced __________________
+verifier\tests\test_b_review_workflow.py:77: in test_b4_recorded_review_cannot_be_replaced
+    request_id, _ = _pending_hazardous(client, db)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\test_b_review_workflow.py:29: in _pending_hazardous
+    assert get_request(client, actor, created["id"])["status"] == "pending_review"
+E   AssertionError: assert 'approved' == 'pending_review'
+E     
+E     - pending_review
+E     + approved
+______ test_b5_pending_review_cannot_be_issued_and_only_approver_reviews ______
+verifier\tests\test_b_review_workflow.py:94: in test_b5_pending_review_cannot_be_issued_and_only_approver_reviews
+    request_id, reagent = _pending_hazardous(client, db)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\test_b_review_workflow.py:29: in _pending_hazardous
+    assert get_request(client, actor, created["id"])["status"] == "pending_review"
+E   AssertionError: assert 'approved' == 'pending_review'
+E     
+E     - pending_review
+E     + approved
+__________ test_b6_partially_issued_request_keeps_recorded_reviewer ___________
+verifier\tests\test_b_review_workflow.py:107: in test_b6_partially_issued_request_keeps_recorded_reviewer
+    request_id, reagent = _pending_hazardous(client, db)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\test_b_review_workflow.py:29: in _pending_hazardous
+    assert get_request(client, actor, created["id"])["status"] == "pending_review"
+E   AssertionError: assert 'approved' == 'pending_review'
+E     
+E     - pending_review
+E     + approved
+______________ test_c4_twenty_concurrent_issues_do_not_oversell _______________
+verifier\tests\test_c_concurrency_ledger.py:53: in test_c4_twenty_concurrent_issues_do_not_oversell
+    assert [status for status, _ in results].count(200) == 10, results
+E   AssertionError: [(200, ''), (200, ''), (200, ''), (200, ''), (200, ''), (200, ''), ...]
+E   assert 20 == 10
+E    +  where 20 = <built-in method count of list object at 0x000002264665A280>(200)
+E    +    where <built-in method count of list object at 0x000002264665A280> = [200, 200, 200, 200, 200, 200, ...].count
+__________ test_c5_explicit_partial_issue_records_remaining_quantity __________
+verifier\tests\test_c_concurrency_ledger.py:91: in test_c5_explicit_partial_issue_records_remaining_quantity
+    assert body["status"] == "partially_issued"
+E   AssertionError: assert 'issued' == 'partially_issued'
+E     
+E     - partially_issued
+E     + issued
+________________ test_c6_ledger_replay_reconciles_every_batch _________________
+verifier\tests\test_c_concurrency_ledger.py:135: in test_c6_ledger_replay_reconciles_every_batch
+    assert running == balance_after
+E   assert 5 == 10
+____ test_c5_issue_body_rejects_overflow_foreign_nonpositive_and_duplicate ____
+verifier\tests\test_c_concurrency_ledger.py:165: in test_c5_issue_body_rejects_overflow_foreign_nonpositive_and_duplicate
+    assert_error(over, 422, "invalid_issue_quantity")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"issued","note":"验证用合成申请","created_at":"2026-12-28T23:46:20.441182+08:00","submitted_at":"2026-12-28T23:46:20.606554+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T15:46:20.702571+00:00","received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"C-N-05V","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":5,"issued_qty":5,"remaining_qty":0}],"limit_overrides":[]}
+_______ test_c6_reissue_after_issued_and_receive_requires_the_requester _______
+verifier\tests\test_c_concurrency_ledger.py:216: in test_c6_reissue_after_issued_and_receive_requires_the_requester
+    assert_error(receive(client, MEMBER_A, created["id"]), 409, "request_locked")
+verifier\tests\support.py:206: in assert_error
+    assert detail.get("code") == code, body
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {'detail': {'code': 'invalid_transition', 'message': '当前状态不能签收'}}
+______ test_c7_explicit_multiline_issue_is_atomic_and_duplicate_rejected ______
+verifier\tests\test_c_concurrency_ledger.py:253: in test_c7_explicit_multiline_issue_is_atomic_and_duplicate_rejected
+    assert_error(short, 409, "insufficient_stock")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"issued","note":"验证用合成申请","created_at":"2026-12-28T23:46:22.406630+08:00","submitted_at":"2026-12-28T23:46:22.549155+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T15:46:22.668926+00:00","received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"C-N-07A","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":2,"issued_qty":2,"remaining_qty":0},{"id":2,"reagent_id":2,"reagent_code":"C-N-07B","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":3,"issued_qty":3,"remaining_qty":0}],"limit_overrides":[]}
+____________ test_c8_concurrent_issue_of_same_request_happens_once ____________
+verifier\tests\test_c_concurrency_ledger.py:307: in test_c8_concurrent_issue_of_same_request_happens_once
+    assert [status for status, _ in results].count(200) == 1, results
+E   AssertionError: [(200, ''), (200, ''), (200, ''), (200, ''), (200, ''), (200, ''), ...]
+E   assert 10 == 1
+E    +  where 10 = <built-in method count of list object at 0x0000022646603F80>(200)
+E    +    where <built-in method count of list object at 0x0000022646603F80> = [200, 200, 200, 200, 200, 200, ...].count
+__________ test_c9_concurrent_daily_limit_is_shared_across_requests ___________
+verifier\tests\test_c_concurrency_ledger.py:342: in test_c9_concurrent_daily_limit_is_shared_across_requests
+    assert [status for status, _ in results].count(200) == 1, results
+E   AssertionError: [(200, ''), (200, '')]
+E   assert 2 == 1
+E    +  where 2 = <built-in method count of list object at 0x0000022646696440>(200)
+E    +    where <built-in method count of list object at 0x0000022646696440> = [200, 200].count
+___________ test_c1_issue_uses_earliest_expiry_not_lowest_batch_id ____________
+verifier\tests\test_c_fefo.py:38: in test_c1_issue_uses_earliest_expiry_not_lowest_batch_id
+    assert rows == [(early, -2, 2)]
+E   assert [(1, -2, 10)] == [(2, -2, 2)]
+E     
+E     At index 0 diff: (1, -2, 10) != (2, -2, 2)
+E     Use -v to get more diff
+_____________ test_c2_cross_batch_deduction_skips_expired_batches _____________
+verifier\tests\test_c_fefo.py:60: in test_c2_cross_batch_deduction_skips_expired_batches
+    assert rows == [(early, -3, 0), (second, -3, 1)]
+E   assert [(1, -6, 10)] == [(4, -3, 0), (3, -3, 1)]
+E     
+E     At index 0 diff: (1, -6, 10) != (4, -3, 0)
+E     Right contains one more item: (3, -3, 1)
+E     Use -v to get more diff
+______ test_c3_insufficient_eligible_stock_rolls_back_the_whole_request _______
+verifier\tests\test_c_fefo.py:85: in test_c3_insufficient_eligible_stock_rolls_back_the_whole_request
+    detail = assert_error(response, 409, "insufficient_stock")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"issued","note":"验证用合成申请","created_at":"2026-12-28T23:46:27.230247+08:00","submitted_at":"2026-12-28T23:46:27.356016+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T15:46:27.460522+00:00","received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"C-N-03A","reagent_name":"试剂甲","is_hazardous":false,"unit":"瓶","requested_qty":3,"issued_qty":3,"remaining_qty":0},{"id":2,"reagent_id":2,"reagent_code":"C-N-03B","reagent_name":"试剂乙","is_hazardous":false,"unit":"瓶","requested_qty":2,"issued_qty":2,"remaining_qty":0}],"limit_overrides":[]}
+_______________ test_c4_equal_expiry_dates_use_lowest_batch_id ________________
+verifier\tests\test_c_fefo.py:116: in test_c4_equal_expiry_dates_use_lowest_batch_id
+    assert rows == [(first, -2, 0), (second, -1, 4)]
+E   assert [(1, -2, 2), (2, -1, 5)] == [(1, -2, 0), (2, -1, 4)]
+E     
+E     At index 0 diff: (1, -2, 2) != (1, -2, 0)
+E     Use -v to get more diff
+_____ test_d3_expiry_warning_lists_only_positive_stock_within_thirty_days _____
+verifier\tests\test_d_expiry_alerts.py:41: in test_d3_expiry_warning_lists_only_positive_stock_within_thirty_days
+    assert [row["batch_id"] for row in body["items"]] == [today, seven, eight, thirty]
+E   assert [1, 2, 3, 4, 6] == [2, 3, 4, 6]
+E     
+E     At index 0 diff: 1 != 2
+E     Left contains one more item: 6
+E     Use -v to get more diff
+______________ test_d4_seven_day_boundary_escalates_to_critical _______________
+verifier\tests\test_d_expiry_alerts.py:64: in test_d4_seven_day_boundary_escalates_to_critical
+    assert [row["severity"] for row in items] == ["critical", "critical", "warning"]
+E   AssertionError: assert ['warning', '...g', 'warning'] == ['critical', ...l', 'warning']
+E     
+E     At index 0 diff: 'warning' != 'critical'
+E     Use -v to get more diff
+______________ test_d5_expired_batch_is_frozen_and_never_issued _______________
+verifier\tests\test_d_expiry_alerts.py:73: in test_d5_expired_batch_is_frozen_and_never_issued
+    assert_error(issue(client, KEEPER_A, created["id"]), 409, "insufficient_stock")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"issued","note":"验证用合成申请","created_at":"2026-12-28T23:46:30.066399+08:00","submitted_at":"2026-12-28T23:46:30.192285+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T15:46:30.288948+00:00","received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"D-N-05","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":1,"issued_qty":1,"remaining_qty":0}],"limit_overrides":[]}
+_____________ test_d6_alert_horizon_bounds_and_same_expiry_order ______________
+verifier\tests\test_d_expiry_alerts.py:95: in test_d6_alert_horizon_bounds_and_same_expiry_order
+    assert [row["batch_id"] for row in one.json()["items"]] == [today1, today2, tomorrow]
+E   assert [5, 1, 2, 3] == [1, 2, 3]
+E     
+E     At index 0 diff: 5 != 1
+E     Left contains one more item: 3
+E     Use -v to get more diff
+__________ test_d1_daily_limit_excess_is_rejected_without_deduction ___________
+verifier\tests\test_d_limits.py:36: in test_d1_daily_limit_excess_is_rejected_without_deduction
+    assert_error(response, 409, "daily_limit_exceeded")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":2,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"issued","note":"验证用合成申请","created_at":"2026-12-28T23:46:31.809445+08:00","submitted_at":"2026-12-28T23:46:31.929438+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T15:46:32.002595+00:00","received_at":null,"signed_by":null,"items":[{"id":2,"reagent_id":1,"reagent_code":"D-N-01","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":2,"issued_qty":2,"remaining_qty":0}],"limit_overrides":[]}
+__________ test_d2_limit_override_allows_excess_and_records_approver __________
+verifier\tests\test_d_limits.py:58: in test_d2_limit_override_allows_excess_and_records_approver
+    assert_error(
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"detail":{"code":"not_implemented","message":"限量特批尚未实现"}}
+____________ test_d3_override_roles_scope_quantity_and_uniqueness _____________
+verifier\tests\test_d_limits.py:97: in test_d3_override_roles_scope_quantity_and_uniqueness
+    assert_error(
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"detail":{"code":"not_implemented","message":"限量特批尚未实现"}}
+_________ test_d4_override_quantity_caps_cumulative_partial_issuance __________
+verifier\tests\test_d_limits.py:144: in test_d4_override_quantity_caps_cumulative_partial_issuance
+    assert override(client, APPROVER_A, created["id"], reagent, 6).status_code == 201
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = override(<httpx.Client object at 0x00000226465ABA40>, 18, 1, 1, 6)
+__________ test_d5_daily_limit_is_isolated_by_requester_and_reagent ___________
+verifier\tests\test_d_limits.py:188: in test_d5_daily_limit_is_isolated_by_requester_and_reagent
+    assert_error(issue(client, KEEPER_A, second["id"]), 409, "daily_limit_exceeded")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":2,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"issued","note":"验证用合成申请","created_at":"2026-12-28T23:46:35.996224+08:00","submitted_at":"2026-12-28T23:46:36.121153+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T15:46:36.197141+00:00","received_at":null,"signed_by":null,"items":[{"id":2,"reagent_id":1,"reagent_code":"D-N-05A","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":1,"issued_qty":1,"remaining_qty":0}],"limit_overrides":[]}
+____________________ test_e1_ordinary_member_cannot_review ____________________
+verifier\tests\test_e_permissions.py:27: in test_e1_ordinary_member_cannot_review
+    assert_error(
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"approved","note":"验证用合成申请","created_at":"2026-12-28T23:46:38.082065+08:00","submitted_at":"2026-12-28T23:46:38.235775+08:00","reviewed_by":2,"reviewed_at":"2026-12-28T15:46:38.353768+00:00","rejection_reason":null,"issued_at":null,"received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"E-H-01","reagent_name":"测试试剂","is_hazardous":true,"unit":"瓶","requested_qty":1,"issued_qty":0,"remaining_qty":1}],"limit_overrides":[]}
+___________ test_e4_conflicts_are_409_and_validation_errors_are_422 ___________
+verifier\tests\test_e_regression.py:104: in test_e4_conflicts_are_409_and_validation_errors_are_422
+    assert_error(issue(client, KEEPER_A, created["id"]), 409, "insufficient_stock")
+verifier\tests\support.py:202: in assert_error
+    assert response.status_code == status_code, response.text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: {"id":1,"requester_id":1,"requester_name":"成员 01","lab_id":1,"lab_name":"合成实验室1","status":"issued","note":"验证用合成申请","created_at":"2026-12-28T23:46:41.078581+08:00","submitted_at":"2026-12-28T23:46:41.236825+08:00","reviewed_by":null,"reviewed_at":null,"rejection_reason":null,"issued_at":"2026-12-28T15:46:41.410411+00:00","received_at":null,"signed_by":null,"items":[{"id":1,"reagent_id":1,"reagent_code":"E-N-04","reagent_name":"测试试剂","is_hazardous":false,"unit":"瓶","requested_qty":2,"issued_qty":2,"remaining_qty":0}],"limit_overrides":[]}
+=========================== short test summary info ===========================
+FAILED verifier\tests\test_a_issuance_flow.py::test_a3_hazardous_submit_enters_pending_review
+FAILED verifier\tests\test_a_issuance_flow.py::test_a5_rejected_request_returns_to_draft_and_can_be_resubmitted
+FAILED verifier\tests\test_a_issuance_flow.py::test_a6_received_request_is_locked_for_every_mutation
+FAILED verifier\tests\test_a_issuance_flow.py::test_a9_reject_with_blank_comment_keeps_nonempty_reason_and_resubmits
+FAILED verifier\tests\test_b_review_workflow.py::test_b1_qualified_independent_reviewer_enables_hazardous_issue
+FAILED verifier\tests\test_b_review_workflow.py::test_b2_reviewer_cannot_review_own_request
+FAILED verifier\tests\test_b_review_workflow.py::test_b3_members_and_unqualified_approvers_cannot_review
+FAILED verifier\tests\test_b_review_workflow.py::test_b4_recorded_review_cannot_be_replaced
+FAILED verifier\tests\test_b_review_workflow.py::test_b5_pending_review_cannot_be_issued_and_only_approver_reviews
+FAILED verifier\tests\test_b_review_workflow.py::test_b6_partially_issued_request_keeps_recorded_reviewer
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c4_twenty_concurrent_issues_do_not_oversell
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c5_explicit_partial_issue_records_remaining_quantity
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c6_ledger_replay_reconciles_every_batch
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c5_issue_body_rejects_overflow_foreign_nonpositive_and_duplicate
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c6_reissue_after_issued_and_receive_requires_the_requester
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c7_explicit_multiline_issue_is_atomic_and_duplicate_rejected
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c8_concurrent_issue_of_same_request_happens_once
+FAILED verifier\tests\test_c_concurrency_ledger.py::test_c9_concurrent_daily_limit_is_shared_across_requests
+FAILED verifier\tests\test_c_fefo.py::test_c1_issue_uses_earliest_expiry_not_lowest_batch_id
+FAILED verifier\tests\test_c_fefo.py::test_c2_cross_batch_deduction_skips_expired_batches
+FAILED verifier\tests\test_c_fefo.py::test_c3_insufficient_eligible_stock_rolls_back_the_whole_request
+FAILED verifier\tests\test_c_fefo.py::test_c4_equal_expiry_dates_use_lowest_batch_id
+FAILED verifier\tests\test_d_expiry_alerts.py::test_d3_expiry_warning_lists_only_positive_stock_within_thirty_days
+FAILED verifier\tests\test_d_expiry_alerts.py::test_d4_seven_day_boundary_escalates_to_critical
+FAILED verifier\tests\test_d_expiry_alerts.py::test_d5_expired_batch_is_frozen_and_never_issued
+FAILED verifier\tests\test_d_expiry_alerts.py::test_d6_alert_horizon_bounds_and_same_expiry_order
+FAILED verifier\tests\test_d_limits.py::test_d1_daily_limit_excess_is_rejected_without_deduction
+FAILED verifier\tests\test_d_limits.py::test_d2_limit_override_allows_excess_and_records_approver
+FAILED verifier\tests\test_d_limits.py::test_d3_override_roles_scope_quantity_and_uniqueness
+FAILED verifier\tests\test_d_limits.py::test_d4_override_quantity_caps_cumulative_partial_issuance
+FAILED verifier\tests\test_d_limits.py::test_d5_daily_limit_is_isolated_by_requester_and_reagent
+FAILED verifier\tests\test_e_permissions.py::test_e1_ordinary_member_cannot_review
+FAILED verifier\tests\test_e_regression.py::test_e4_conflicts_are_409_and_validation_errors_are_422
+33 failed, 12 passed in 50.93s
+=== canonical frontend and E2E ===
+mode=baseline
+temp=/tmp/labkit-web-verifier-XSzqqa
+node=C:/Users/Hzj/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe
+canonical_web=/d/ClawHunt/deliverables/p18719-labkit-reagent-control/verifier/web/canonical
+=== canonical vitest ===
 
-Done in 1.2s using pnpm v11.28.5
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-XSzqqa/web
 
- RUN  v2.1.9 D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web
-
- ❯ src/test/App.spec.tsx (6 tests | 4 failed) 1376ms
-   × 中文状态与角色交互 > 状态徽标使用规格规定的中文文案 11ms
+ ❯ src/test/App.spec.tsx (10 tests | 6 failed) 1400ms
+   × 中文状态与角色交互 > 状态徽标使用规格规定的中文文案 8ms
      → Unable to find an element with the text: 待复核. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
 
 Ignored nodes: comments, script, style
@@ -22,7 +313,7 @@ Ignored nodes: comments, script, style
     [36m</span>[39m
   [36m</div>[39m
 [36m</body>[39m
-   × 中文状态与角色交互 > 审批人不能复核本人申请 19ms
+   × 中文状态与角色交互 > 审批人不能复核本人申请 22ms
      → Unable to find an element with the text: 不能复核本人申请. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
 
 Ignored nodes: comments, script, style
@@ -114,7 +405,21 @@ Expected element to have text content:
   超过每日限量，需特批
 Received:
   操作失败，请稍后重试
-   × 中文状态与角色交互 > 已发放申请可签收并刷新为已签收 1011ms
+   × 中文状态与角色交互 > 库存不足错误显示可用库存不足 25ms
+     → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  可用库存不足
+Received:
+  操作失败，请稍后重试
+   × 中文状态与角色交互 > 签收后写操作冲突显示申请已锁定 37ms
+     → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  申请已锁定
+Received:
+  操作失败，请稍后重试
+   × 中文状态与角色交互 > 已发放申请可签收并刷新为已签收 1009ms
      → Unable to find role="button" and name "签收"
 
 Ignored nodes: comments, script, style
@@ -525,7 +830,7 @@ Ignored nodes: comments, script, style
   [36m</div>[39m
 [36m</body>[39m
 
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 状态徽标使用规格规定的中文文案
 TestingLibraryElementError: Unable to find an element with the text: 待复核. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
@@ -541,19 +846,19 @@ Ignored nodes: comments, script, style
     [36m</span>[39m
   [36m</div>[39m
 [36m</body>[39m
- ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
- ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
- ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
- ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
- ❯ src/test/App.spec.tsx:184:19
-    182|     for (const [status, label] of labels) {
-    183|       const view = render(<StatusBadge status={status} />);
-    184|       expect(view.getByText(label)).toBeInTheDocument();
+ ❯ Object.getElementError D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/test/App.spec.tsx:208:19
+    206|     for (const [status, label] of labels) {
+    207|       const view = render(<StatusBadge status={status} />);
+    208|       expect(view.getByText(label)).toBeInTheDocument();
        |                   ^
-    185|       view.unmount();
-    186|     }
+    209|       view.unmount();
+    210|     }
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
 
  FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 审批人不能复核本人申请
 TestingLibraryElementError: Unable to find an element with the text: 不能复核本人申请. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
@@ -640,19 +945,19 @@ Ignored nodes: comments, script, style
     [36m</section>[39m
   [36m</div>[39m
 [36m</body>[39m
- ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
- ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
- ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
- ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
- ❯ src/test/App.spec.tsx:201:19
-    199|     render(<ReviewPanel currentUser={reviewer} />);
-    200|     expect(await screen.findByText(/本人提交的危化品/)).toBeInTheDocum…
-    201|     expect(screen.getByText("不能复核本人申请")).toBeInTheDocument();
+ ❯ Object.getElementError D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/test/App.spec.tsx:225:19
+    223|     render(<ReviewPanel currentUser={reviewer} />);
+    224|     expect(await screen.findByText(/本人提交的危化品/)).toBeInTheDocum…
+    225|     expect(screen.getByText("不能复核本人申请")).toBeInTheDocument();
        |                   ^
-    202|     expect(screen.queryByRole("button", { name: "通过" })).not.toBeInT…
-    203|   });
+    226|     expect(screen.queryByRole("button", { name: "通过" })).not.toBeInT…
+    227|   });
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
 
  FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 每日限量被拒时给出特批指引
 Error: expect(element).toHaveTextContent()
@@ -661,15 +966,49 @@ Expected element to have text content:
   超过每日限量，需特批
 Received:
   操作失败，请稍后重试
- ❯ src/test/App.spec.tsx:220:46
-    218|     render(<RequestsPanel currentUser={keeper} />);
-    219|     fireEvent.click(await screen.findByRole("button", { name: "发放" }…
-    220|     expect(await screen.findByRole("alert")).toHaveTextContent("超过每…
+ ❯ src/test/App.spec.tsx:244:46
+    242|     render(<RequestsPanel currentUser={keeper} />);
+    243|     fireEvent.click(await screen.findByRole("button", { name: "发放" }…
+    244|     expect(await screen.findByRole("alert")).toHaveTextContent("超过每…
        |                                              ^
-    221|   });
-    222| 
+    245|   });
+    246| 
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 库存不足错误显示可用库存不足
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  可用库存不足
+Received:
+  操作失败，请稍后重试
+ ❯ src/test/App.spec.tsx:262:46
+    260|     render(<RequestsPanel currentUser={keeper} />);
+    261|     fireEvent.click(await screen.findByRole("button", { name: "发放" }…
+    262|     expect(await screen.findByRole("alert")).toHaveTextContent("可用库…
+       |                                              ^
+    263|   });
+    264| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 签收后写操作冲突显示申请已锁定
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  申请已锁定
+Received:
+  操作失败，请稍后重试
+ ❯ src/test/App.spec.tsx:280:46
+    278|     render(<RequestsPanel currentUser={keeper} />);
+    279|     fireEvent.click(await screen.findByRole("button", { name: "发放" }…
+    280|     expect(await screen.findByRole("alert")).toHaveTextContent("申请已…
+       |                                              ^
+    281|   });
+    282| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
 
  FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 已发放申请可签收并刷新为已签收
 TestingLibraryElementError: Unable to find role="button" and name "签收"
@@ -1081,20 +1420,31 @@ Ignored nodes: comments, script, style
     [36m</section>[39m
   [36m</div>[39m
 [36m</body>[39m
- ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
- ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
- ❯ src/test/App.spec.tsx:239:40
-    237|     });
-    238|     render(<RequestsPanel currentUser={member} />);
-    239|     const receiveButton = await screen.findByRole("button", { name: "…
+ ❯ waitForWrapper D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web/node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/test/App.spec.tsx:311:40
+    309|     });
+    310|     render(<RequestsPanel currentUser={member} />);
+    311|     const receiveButton = await screen.findByRole("button", { name: "…
        |                                        ^
-    240|     fireEvent.click(receiveButton);
-    241|     expect(await screen.findByText("已签收")).toBeInTheDocument();
+    312|     fireEvent.click(receiveButton);
+    313|     expect(await screen.findByText("已签收")).toBeInTheDocument();
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
 
  Test Files  1 failed (1)
-      Tests  4 failed | 2 passed (6)
-   Start at  22:48:52
-   Duration  19.93s (transform 188ms, setup 7.07s, collect 276ms, tests 1.38s, environment 10.23s, prepare 547ms)
+      Tests  6 failed | 4 passed (10)
+   Start at  23:46:54
+   Duration  3.35s (transform 163ms, setup 337ms, collect 239ms, tests 1.40s, environment 797ms, prepare 187ms)
 
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, initial labkit schema
+seeded after reset: {'labs': 6, 'users': 20, 'reagents': 52, 'batches': 120, 'requests': 253, 'ledger': 500}
+=== canonical Playwright Edge E2E ===
+api=http://127.0.0.1:61852 web=http://127.0.0.1:61853
+Error: 断言失败 待复核单显示待复核: 
+    at record (file:///C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-XSzqqa/web/e2e/smoke.mjs:37:18)
+    at file:///C:/Users/Hzj/AppData/Local/Temp/labkit-web-verifier-XSzqqa/web/e2e/smoke.mjs:165:3
+=== web summary: vitest=1 e2e=1 ===
+=== summary: backend=1 frontend_e2e=1 ===
