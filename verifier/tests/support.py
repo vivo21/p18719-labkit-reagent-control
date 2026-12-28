@@ -161,6 +161,43 @@ def get_request(client: httpx.Client, actor: int, request_id: int) -> dict:
     return response.json()
 
 
+def assert_ledger_replay(conn) -> tuple[int, int]:
+    """Replay every batch in the exact order required by TASK C3.
+
+    Returns (batch_count, ledger_row_count) so callers can also prove that the
+    check was not vacuous. The expected running balance is computed here from
+    initial_quantity and delta; it never asks the application for a replay.
+    """
+    batches = conn.execute(
+        "SELECT id, initial_quantity, quantity FROM batches ORDER BY id"
+    ).fetchall()
+    ledger_count = 0
+    for batch_id, initial_quantity, current_quantity in batches:
+        rows = conn.execute(
+            "SELECT id, created_at, delta, balance_after FROM stock_ledger "
+            "WHERE batch_id = %s ORDER BY created_at, id",
+            (batch_id,),
+        ).fetchall()
+        running = int(initial_quantity)
+        for ledger_id, created_at, delta, balance_after in rows:
+            running += int(delta)
+            assert running == int(balance_after), (
+                batch_id,
+                ledger_id,
+                str(created_at),
+                int(delta),
+                int(balance_after),
+                running,
+            )
+            ledger_count += 1
+        assert running == int(current_quantity), (
+            batch_id,
+            running,
+            int(current_quantity),
+        )
+    return len(batches), ledger_count
+
+
 def assert_error(response: httpx.Response, status_code: int, code: str) -> dict:
     assert response.status_code == status_code, response.text
     body = response.json()

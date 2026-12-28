@@ -7,6 +7,7 @@ from support import (
     APPROVER_B,
     KEEPER_A,
     MEMBER_A,
+    MEMBER_B,
     add_batch,
     add_reagent,
     assert_error,
@@ -174,3 +175,98 @@ def test_a6_received_request_is_locked_for_every_mutation(
     )
     assert_error(issue(client, KEEPER_A, created["id"]), 409, "request_locked")
     assert_error(receive(client, MEMBER_A, created["id"]), 409, "request_locked")
+
+
+def test_a7_patch_and_submit_are_owner_only_and_draft_only(
+    client: httpx.Client, db
+) -> None:
+    seed_people(db)
+    reagent = add_reagent(db, code="A-N-07")
+    add_batch(db, reagent, quantity=10)
+    created = create_request(client, MEMBER_A, [(reagent, 2)], note="原始备注")
+
+    foreign_patch = client.patch(
+        f"/api/v1/requests/{created['id']}",
+        headers={"X-User-Id": str(MEMBER_B)},
+        json={"note": "非本人修改"},
+    )
+    assert_error(foreign_patch, 403, "requester_only")
+    assert_error(submit(client, MEMBER_B, created["id"]), 403, "requester_only")
+
+    own_patch = client.patch(
+        f"/api/v1/requests/{created['id']}",
+        headers={"X-User-Id": str(MEMBER_A)},
+        json={"note": "本人修改"},
+    )
+    assert own_patch.status_code == 200, own_patch.text
+    assert own_patch.json()["note"] == "本人修改"
+    assert submit(client, MEMBER_A, created["id"]).status_code == 200
+
+    late_patch = client.patch(
+        f"/api/v1/requests/{created['id']}",
+        headers={"X-User-Id": str(MEMBER_A)},
+        json={"note": "提交后修改"},
+    )
+    assert_error(late_patch, 409, "invalid_transition")
+    assert get_request(client, MEMBER_A, created["id"])["note"] == "本人修改"
+
+
+def test_a8_empty_items_and_missing_fields_are_422(client: httpx.Client, db) -> None:
+    seed_people(db)
+    reagent = add_reagent(db, code="A-N-08")
+    add_batch(db, reagent, quantity=10)
+    headers = {"X-User-Id": str(MEMBER_A)}
+
+    empty_create = client.post(
+        "/api/v1/requests", headers=headers, json={"lab_id": 1, "items": [], "note": ""}
+    )
+    assert empty_create.status_code == 422, empty_create.text
+    missing_items = client.post(
+        "/api/v1/requests", headers=headers, json={"lab_id": 1, "note": ""}
+    )
+    assert missing_items.status_code == 422, missing_items.text
+
+    created = create_request(client, MEMBER_A, [(reagent, 2)])
+    empty_patch = client.patch(
+        f"/api/v1/requests/{created['id']}", headers=headers, json={"items": []}
+    )
+    assert empty_patch.status_code == 422, empty_patch.text
+    missing_patch = client.patch(
+        f"/api/v1/requests/{created['id']}", headers=headers, json={}
+    )
+    assert missing_patch.status_code == 422, missing_patch.text
+    still = get_request(client, MEMBER_A, created["id"])
+    assert still["status"] == "draft"
+    assert still["items"][0]["requested_qty"] == 2
+
+
+def test_a9_reject_with_blank_comment_keeps_nonempty_reason_and_resubmits(
+    client: httpx.Client, db
+) -> None:
+    seed_people(db)
+    reagent = add_reagent(db, code="A-H-09", hazardous=True)
+    add_batch(db, reagent, quantity=10)
+    created = create_request(client, MEMBER_A, [(reagent, 1)])
+    assert submit(client, MEMBER_A, created["id"]).status_code == 200
+
+    rejected = client.post(
+        f"/api/v1/requests/{created['id']}/review",
+        headers={"X-User-Id": str(APPROVER_A)},
+        json={"decision": "reject", "comment": "   "},
+    )
+    assert rejected.status_code == 200, rejected.text
+    body = rejected.json()
+    assert body["status"] == "draft"
+    assert isinstance(body["rejection_reason"], str)
+    assert body["rejection_reason"].strip()
+    assert body["reviewed_by"] == APPROVER_A
+    assert body["reviewed_at"] is not None
+
+    resubmitted = submit(client, MEMBER_A, created["id"])
+    assert resubmitted.status_code == 200, resubmitted.text
+    assert resubmitted.json()["status"] == "pending_review"
+    assert resubmitted.json()["reviewed_by"] is None
+    assert resubmitted.json()["rejection_reason"] is None
+    approved = review(client, APPROVER_B, created["id"], "approve")
+    assert approved.status_code == 200, approved.text
+    assert approved.json()["status"] == "approved"

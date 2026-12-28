@@ -134,6 +134,7 @@ def seed() -> dict[str, int]:
 
         approvers = [user for user in users if user.role == "approver"]
         members = [user for user in users if user.role == "member"]
+        history = []
         for request_index in range(250):
             created_at = now - timedelta(
                 days=rng.randint(1, 45),
@@ -141,6 +142,13 @@ def seed() -> dict[str, int]:
                 minutes=rng.randint(0, 59),
             )
             requester = rng.choice(members)
+            history.append((created_at, request_index, requester))
+
+        # Balance-after is written in the same order as the ledger rows. Insert
+        # historical requests by their eventual ledger timestamp so a replay
+        # ordered by (created_at, id) walks deductions in exactly that order.
+        history.sort(key=lambda row: (row[0] + timedelta(hours=1), row[1]))
+        for created_at, request_index, requester in history:
             request = IssuanceRequest(
                 requester_id=requester.id,
                 lab_id=requester.lab_id,

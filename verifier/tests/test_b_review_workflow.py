@@ -98,3 +98,33 @@ def test_b5_pending_review_cannot_be_issued_and_only_approver_reviews(
     assert still["status"] == "pending_review"
     assert still["items"][0]["reagent_id"] == reagent
     assert still["items"][0]["issued_qty"] == 0
+
+
+def test_b6_partially_issued_request_keeps_recorded_reviewer(
+    client: httpx.Client, db
+) -> None:
+    seed_people(db)
+    request_id, reagent = _pending_hazardous(client, db)
+    assert review(client, APPROVER_A, request_id, "approve").status_code == 200
+    partial = issue(
+        client,
+        KEEPER_A,
+        request_id,
+        {"items": [{"reagent_id": reagent, "quantity": 1}]},
+    )
+    assert partial.status_code == 200, partial.text
+    assert partial.json()["status"] == "partially_issued"
+
+    assert_error(
+        review(client, APPROVER_B, request_id, "approve"),
+        409,
+        "review_already_recorded",
+    )
+    assert_error(
+        review(client, APPROVER_B, request_id, "reject"),
+        409,
+        "review_already_recorded",
+    )
+    still = get_request(client, MEMBER_A, request_id)
+    assert still["status"] == "partially_issued"
+    assert still["reviewed_by"] == APPROVER_A

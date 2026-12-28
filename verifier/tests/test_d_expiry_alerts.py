@@ -76,3 +76,33 @@ def test_d5_expired_batch_is_frozen_and_never_issued(client: httpx.Client, db) -
     still = get_request(client, MEMBER_A, created["id"])
     assert still["status"] == "approved"
     assert still["items"][0]["issued_qty"] == 0
+
+
+def test_d6_alert_horizon_bounds_and_same_expiry_order(
+    client: httpx.Client, db
+) -> None:
+    seed_people(db)
+    reagent = add_reagent(db, code="D-N-06")
+    today1 = add_batch(db, reagent, lot_no="T1", expiry=today_utc(), quantity=2)
+    today2 = add_batch(db, reagent, lot_no="T2", expiry=today_utc(), quantity=2)
+    tomorrow = add_batch(db, reagent, lot_no="T3", expiry=day_offset(1), quantity=2)
+    two_days = add_batch(db, reagent, lot_no="T4", expiry=day_offset(2), quantity=2)
+    add_batch(db, reagent, lot_no="EXP", expiry=day_offset(-1), quantity=2)
+
+    headers = {"X-User-Id": str(MEMBER_A)}
+    one = client.get("/api/v1/alerts/expiry?horizon_days=1", headers=headers)
+    assert one.status_code == 200, one.text
+    assert [row["batch_id"] for row in one.json()["items"]] == [today1, today2, tomorrow]
+    thirty = client.get("/api/v1/alerts/expiry", headers=headers)
+    assert thirty.status_code == 200, thirty.text
+    assert [row["batch_id"] for row in thirty.json()["items"]] == [
+        today1,
+        today2,
+        tomorrow,
+        two_days,
+    ]
+    for bad_horizon in (0, 91):
+        invalid = client.get(
+            f"/api/v1/alerts/expiry?horizon_days={bad_horizon}", headers=headers
+        )
+        assert invalid.status_code == 422, invalid.text

@@ -97,3 +97,20 @@ def test_c3_insufficient_eligible_stock_rolls_back_the_whole_request(
     still = get_request(client, MEMBER_A, created["id"])
     assert still["status"] == "approved"
     assert all(item["issued_qty"] == 0 for item in still["items"])
+
+
+def test_c4_equal_expiry_dates_use_lowest_batch_id(client: httpx.Client, db) -> None:
+    seed_people(db)
+    reagent = add_reagent(db, code="C-N-04", daily_limit=100)
+    first = add_batch(db, reagent, lot_no="S1", expiry=day_offset(7), quantity=2)
+    second = add_batch(db, reagent, lot_no="S2", expiry=day_offset(7), quantity=5)
+    add_batch(db, reagent, lot_no="S3", expiry=day_offset(8), quantity=5)
+    created = create_request(client, MEMBER_A, [(reagent, 3)])
+    assert submit(client, MEMBER_A, created["id"]).status_code == 200
+
+    issued = issue(client, KEEPER_A, created["id"])
+    assert issued.status_code == 200, issued.text
+    rows = db.execute(
+        "SELECT batch_id, delta, balance_after FROM stock_ledger ORDER BY id"
+    ).fetchall()
+    assert rows == [(first, -2, 0), (second, -1, 4)]
