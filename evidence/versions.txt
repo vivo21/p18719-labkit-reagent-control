@@ -1,0 +1,41 @@
+# 实测环境版本
+
+## 运行时
+
+Python 3.12.14 (Windows-11-10.0.26300-SP0)
+v24.22.3
+PostgreSQL 17.6 on x86_64-windows, compiled by msvc-19.44.35213, 64-bit
+
+## Python 包（api/requirements.txt）
+
+fastapi 0.115.14 | License: MIT
+uvicorn 0.34.3 | License: BSD-3-Clause
+SQLAlchemy 2.0.41 | License: MIT
+alembic 1.16.2 | License: MIT
+psycopg 3.2.9 | License: GNU Lesser General Public License v3 (LGPLv3)
+psycopg-binary 3.2.9 | License: GNU Lesser General Public License v3 (LGPLv3)
+pydantic 2.11.7 | License: MIT
+pytest 8.4.1 | License: MIT
+httpx 0.28.1 | License: BSD-3-Clause
+starlette 0.46.2 | License: BSD-3-Clause
+anyio 4.16.0 | License: MIT
+
+## Node 包（web/package.json 直接依赖）
+
+react 18.3.1 | License: MIT
+react-dom 18.3.1 | License: MIT
+vite 5.4.14 | License: MIT
+typescript 5.7.2 | License: Apache-2.0
+vitest 2.1.9 | License: MIT
+jsdom 25.0.1 | License: MIT
+@testing-library/react 16.1.0 | License: MIT
+@testing-library/jest-dom 6.6.3 | License: MIT
+@vitejs/plugin-react 4.3.4 | License: MIT
+playwright-core 1.51.1 | License: Apache-2.0
+@types/node 22.10.2 | License: MIT
+@types/react 18.3.18 | License: MIT
+@types/react-dom 18.3.5 | License: MIT
+
+## 种子实测
+
+api/seed.py --reset -> {'labs': 6, 'users': 20, 'reagents': 52, 'batches': 120, 'requests': 253, 'ledger': 500}

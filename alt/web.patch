@@ -1,0 +1,78 @@
+diff --git a/web/src/components/RequestsPanel.tsx b/web/src/components/RequestsPanel.tsx
+index 98f53ce..6cc3d01 100644
+--- a/web/src/components/RequestsPanel.tsx
++++ b/web/src/components/RequestsPanel.tsx
+@@ -1,5 +1,5 @@
+ import { useEffect, useState } from "react";
+-import { api } from "../api";
++import { api, ApiError } from "../api";
+ import { ERROR_LABELS, STATUS_LABELS } from "../labels";
+ import type { IssuanceRequest, Reagent, RequestStatus, User } from "../types";
+ import { StatusBadge } from "./StatusBadge";
+@@ -77,7 +77,11 @@ export function RequestsPanel({ currentUser }: { currentUser: User }) {
+       await action();
+       await refresh(page, statusFilter);
+     } catch (caught) {
+-      setError("操作失败，请稍后重试");
++      setError(
++        caught instanceof ApiError
++          ? ERROR_LABELS[caught.code] ?? caught.message
++          : "操作失败，请稍后重试"
++      );
+     }
+   }
+ 
+@@ -220,6 +224,14 @@ export function RequestsPanel({ currentUser }: { currentUser: User }) {
+                     发放
+                   </button>
+                 ) : null}
++                {request.status === "issued" && isRequester ? (
++                  <button
++                    type="button"
++                    onClick={() => run(() => api.receiveRequest(currentUser.id, request.id))}
++                  >
++                    签收
++                  </button>
++                ) : null}
+               </div>
+             </li>
+           );
+diff --git a/web/src/components/ReviewPanel.tsx b/web/src/components/ReviewPanel.tsx
+index 9e02d13..b597d34 100644
+--- a/web/src/components/ReviewPanel.tsx
++++ b/web/src/components/ReviewPanel.tsx
+@@ -55,7 +55,9 @@ export function ReviewPanel({ currentUser }: { currentUser: User }) {
+       ) : null}
+       <ul className="card-list">
+         {requests.map((request) => {
+-          const canReview = currentUser.role === "approver" && currentUser.qualified_reviewer;
++          const isQualified = currentUser.role === "approver" && currentUser.qualified_reviewer;
++          const isSelf = currentUser.id === request.requester_id;
++          const canReview = isQualified && !isSelf;
+           return (
+             <li key={request.id} className="request-card">
+               <div className="card-head">
+@@ -88,6 +90,8 @@ export function ReviewPanel({ currentUser }: { currentUser: User }) {
+                     驳回
+                   </button>
+                 </div>
++              ) : isQualified && isSelf ? (
++                <p className="notice">不能复核本人申请</p>
+               ) : (
+                 <p className="notice">仅具资质审批人可复核</p>
+               )}
+diff --git a/web/src/labels.ts b/web/src/labels.ts
+index 72e357b..3b87826 100644
+--- a/web/src/labels.ts
++++ b/web/src/labels.ts
+@@ -2,8 +2,8 @@ import type { RequestStatus, Role } from "./types";
+ 
+ export const STATUS_LABELS: Record<RequestStatus, string> = {
+   draft: "草稿",
+-  pending_review: "已通过",
+-  approved: "待复核",
++  pending_review: "待复核",
++  approved: "待发放",
+   partially_issued: "部分发放",
+   issued: "已发放",
+   received: "已签收",

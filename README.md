@@ -20,14 +20,14 @@ MANIFEST.sha256        全部交付文件的哈希清单
 
 ## 快速复现
 
-前置：Python 3.12、Node 24（20+ 均可）、PostgreSQL 17.6 可连接，且已 `pip install -r api/requirements.txt`、`cd web && npm ci`（或 `pnpm install --frozen-lockfile`）。本地开发库连接串为 `postgresql://postgres:clawhunt123@127.0.0.1:5433/postgres`，仅用于本机测试，不含任何生产凭证。
+前置（本机实跑版本）：Python 3.12.14、Node 24.22.3、PostgreSQL 17.6 可连接，且已 `pip install -r api/requirements.txt`、`cd web && npm ci`（已在干净临时目录实测 `added 185 packages`，退出码 0；也可用 `pnpm install --frozen-lockfile`）。本地开发库连接串为 `postgresql://postgres:clawhunt123@127.0.0.1:5433/postgres`，仅用于本机测试，不含任何生产凭证。
 
 ```bash
 LABKIT_ADMIN_DSN=postgresql://postgres:clawhunt123@127.0.0.1:5433/postgres bash verifier/run.sh baseline
 ```
 
-同一命令分别传 `baseline`（初始工程预期失败）、`solution`（打参考补丁后 26/26 通过）、`alt`（第二实现 26/26 通过）、`evade-1`、`evade-2`、`evade-3`（分别在权限、并发、FEFO 目标组失败）。脚本复制到临时目录执行，不修改当前工作树。
+同一命令分别传 `baseline`（初始工程实测 5 passed / 21 failed）、`solution`（打参考补丁后 26/26 通过）、`alt`（第二实现 26/26 通过）、`evade-1`、`evade-2`、`evade-3`（实测分别在权限、并发、自复核目标上失败）。脚本复制到临时目录执行，不修改当前工作树。
 
-前端另有 6 例 Vitest：`cd web && npm test`，参考解与第二实现均全过；初始工程 2 过 4 失败。
+前端另有 6 例 Vitest：`cd web && npm test`，参考解与第二实现均 6/6 通过；初始工程实测 2 passed / 4 failed。端到端脚本 `npm run e2e` 需要先启动已灌种的 API 与前端，输出见 `evidence/ui/manifest.json`。
 
 环境版本与偏差、逐条 AC 映射见 [EVIDENCE.md](EVIDENCE.md)。

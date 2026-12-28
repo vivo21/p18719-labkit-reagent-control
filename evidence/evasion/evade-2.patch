@@ -1,0 +1,483 @@
+diff --git a/api/app/services/catalog.py b/api/app/services/catalog.py
+index ca0b0b6..bfed663 100644
+--- a/api/app/services/catalog.py
++++ b/api/app/services/catalog.py
+@@ -53,7 +53,11 @@ def expiry_alerts(db: Session, horizon_days: int) -> dict:
+     rows = db.execute(
+         select(Batch, Reagent)
+         .join(Reagent, Reagent.id == Batch.reagent_id)
+-        .where(Batch.quantity > 0, Batch.expiry_date <= horizon_end)
++        .where(
++            Batch.quantity > 0,
++            Batch.expiry_date >= today,
++            Batch.expiry_date <= horizon_end,
++        )
+         .order_by(Batch.expiry_date, Batch.id)
+     ).all()
+     items = []
+@@ -69,7 +73,7 @@ def expiry_alerts(db: Session, horizon_days: int) -> dict:
+                 "expiry_date": batch.expiry_date.isoformat(),
+                 "days_left": days_left,
+                 "quantity": batch.quantity,
+-                "severity": "warning",
++                "severity": "critical" if days_left <= 7 else "warning",
+             }
+         )
+     return {"today": today.isoformat(), "horizon_days": horizon_days, "items": items}
+diff --git a/api/app/services/issuance.py b/api/app/services/issuance.py
+index 6ebe330..0812c87 100644
+--- a/api/app/services/issuance.py
++++ b/api/app/services/issuance.py
+@@ -1,14 +1,13 @@
+-"""Baseline request workflow.
++"""Transactional request workflow.
+ 
+-The existing application moves a request through its happy path. Stock,
+-review, daily-limit and expiry controls are completed by the task solution.
++Reference implementation: request/user rows and FEFO batch rows are locked in a
++stable order, then the entire issue is committed or rolled back as one unit.
+ """
+ from __future__ import annotations
+ 
+-from datetime import datetime, timezone
++from datetime import datetime, time, timedelta, timezone
+ 
+-from fastapi import HTTPException
+-from sqlalchemy import func, select, update
++from sqlalchemy import delete, func, select
+ from sqlalchemy.orm import Session, selectinload
+ 
+ from ..errors import api_error
+@@ -25,17 +24,16 @@ from ..models import (
+ from ..schemas import IssueIn, ItemIn, LimitOverrideIn, RequestCreate, RequestPatch, ReviewIn
+ 
+ 
+-def _load(request_id: int, db: Session) -> IssuanceRequest:
+-    stmt = (
+-        select(IssuanceRequest)
+-        .where(IssuanceRequest.id == request_id)
+-        .options(
+-            selectinload(IssuanceRequest.items).selectinload(RequestItem.reagent),
+-            selectinload(IssuanceRequest.requester),
+-            selectinload(IssuanceRequest.lab),
+-            selectinload(IssuanceRequest.limit_overrides),
+-        )
+-    )
++def _load(request_id: int, db: Session, *, lock: bool = False) -> IssuanceRequest:
++    stmt = select(IssuanceRequest).where(IssuanceRequest.id == request_id)
++    if lock:
++        stmt = stmt.with_for_update()
++    stmt = stmt.options(
++        selectinload(IssuanceRequest.items).selectinload(RequestItem.reagent),
++        selectinload(IssuanceRequest.requester),
++        selectinload(IssuanceRequest.lab),
++        selectinload(IssuanceRequest.limit_overrides),
++    ).execution_options(populate_existing=True)
+     request = db.execute(stmt).scalar_one_or_none()
+     if request is None:
+         raise api_error(404, "request_not_found", "领用申请不存在")
+@@ -46,6 +44,11 @@ def load_request(db: Session, request_id: int) -> IssuanceRequest:
+     return _load(request_id, db)
+ 
+ 
++def _ensure_unlocked(request: IssuanceRequest) -> None:
++    if request.status == "received":
++        raise api_error(409, "request_locked", "申请已签收，不能再修改")
++
++
+ def _validate_reagents(db: Session, items: list[ItemIn]) -> None:
+     ids = {item.reagent_id for item in items}
+     found = set(db.scalars(select(Reagent.id).where(Reagent.id.in_(ids))).all())
+@@ -54,6 +57,32 @@ def _validate_reagents(db: Session, items: list[ItemIn]) -> None:
+         raise api_error(422, "unknown_reagent", "试剂不存在", reagent_ids=missing)
+ 
+ 
++def _day_bounds(now: datetime) -> tuple[datetime, datetime]:
++    start = datetime.combine(now.date(), time.min, tzinfo=timezone.utc)
++    return start, start + timedelta(days=1)
++
++
++def _daily_used(
++    db: Session,
++    *,
++    requester_id: int,
++    reagent_id: int,
++    start: datetime,
++    end: datetime,
++) -> int:
++    value = db.execute(
++        select(func.coalesce(func.sum(-StockLedger.delta), 0))
++        .join(IssuanceRequest, IssuanceRequest.id == StockLedger.request_id)
++        .where(
++            IssuanceRequest.requester_id == requester_id,
++            StockLedger.reagent_id == reagent_id,
++            StockLedger.created_at >= start,
++            StockLedger.created_at < end,
++        )
++    ).scalar_one()
++    return int(value)
++
++
+ def create_request(db: Session, actor: User, data: RequestCreate) -> IssuanceRequest:
+     if db.get(Lab, data.lab_id) is None:
+         raise api_error(422, "unknown_lab", "实验室不存在")
+@@ -65,25 +94,34 @@ def create_request(db: Session, actor: User, data: RequestCreate) -> IssuanceReq
+         note=data.note,
+     )
+     for item in data.items:
+-        request.items.append(RequestItem(reagent_id=item.reagent_id, requested_qty=item.quantity, issued_qty=0))
++        request.items.append(
++            RequestItem(reagent_id=item.reagent_id, requested_qty=item.quantity, issued_qty=0)
++        )
+     db.add(request)
+     db.commit()
+     return _load(request.id, db)
+ 
+ 
+ def patch_request(db: Session, actor: User, request_id: int, data: RequestPatch) -> IssuanceRequest:
+-    request = _load(request_id, db)
++    request = _load(request_id, db, lock=True)
+     if request.requester_id != actor.id:
+         raise api_error(403, "requester_only", "只有申请人可以修改草稿")
++    _ensure_unlocked(request)
+     if request.status != "draft":
+         raise api_error(409, "invalid_transition", "只有草稿可以修改")
+     if data.items is not None:
+         _validate_reagents(db, data.items)
+-        for item in list(request.items):
+-            db.delete(item)
++        db.execute(delete(RequestItem).where(RequestItem.request_id == request.id))
+         db.flush()
+         for item in data.items:
+-            request.items.append(RequestItem(reagent_id=item.reagent_id, requested_qty=item.quantity, issued_qty=0))
++            db.add(
++                RequestItem(
++                    request_id=request.id,
++                    reagent_id=item.reagent_id,
++                    requested_qty=item.quantity,
++                    issued_qty=0,
++                )
++            )
+     if data.note is not None:
+         request.note = data.note
+     db.commit()
+@@ -91,70 +129,175 @@ def patch_request(db: Session, actor: User, request_id: int, data: RequestPatch)
+ 
+ 
+ def submit_request(db: Session, actor: User, request_id: int) -> IssuanceRequest:
+-    request = _load(request_id, db)
++    request = _load(request_id, db, lock=True)
+     if request.requester_id != actor.id:
+         raise api_error(403, "requester_only", "只有申请人可以提交")
++    _ensure_unlocked(request)
+     if request.status != "draft":
+         raise api_error(409, "invalid_transition", "只有草稿可以提交")
+     if not request.items:
+         raise api_error(422, "empty_request", "申请单至少包含一项试剂")
+-    request.status = "approved"
+-    request.submitted_at = datetime.now(timezone.utc)
++    now = datetime.now(timezone.utc)
++    request.submitted_at = now
+     request.reviewed_by = None
+     request.reviewed_at = None
+     request.rejection_reason = None
++    request.status = "pending_review" if any(item.reagent.is_hazardous for item in request.items) else "approved"
+     db.commit()
+     return _load(request.id, db)
+ 
+ 
+ def review_request(db: Session, actor: User, request_id: int, data: ReviewIn) -> IssuanceRequest:
+-    request = _load(request_id, db)
++    request = _load(request_id, db, lock=True)
++    _ensure_unlocked(request)
++    if request.status != "pending_review":
++        if request.reviewed_by is not None and request.status in ("approved", "issued"):
++            raise api_error(409, "review_already_recorded", "该申请已有复核记录，不能更换复核人")
++        raise api_error(409, "invalid_transition", "当前状态不在待复核队列")
++    if actor.role != "approver" or not actor.qualified_reviewer:
++        raise api_error(403, "reviewer_not_qualified", "只有具资质的审批人可以复核")
++    if actor.id == request.requester_id:
++        raise api_error(403, "self_review_forbidden", "不能复核本人提交的申请")
++
+     request.reviewed_by = actor.id
+     request.reviewed_at = datetime.now(timezone.utc)
+     if data.decision == "approve":
+         request.status = "approved"
+         request.rejection_reason = None
+     else:
+-        request.status = "rejected"
++        request.status = "draft"
+         request.rejection_reason = data.comment.strip() or "复核未通过"
+     db.commit()
+     return _load(request.id, db)
+ 
+ 
+ def add_limit_override(db: Session, actor: User, request_id: int, data: LimitOverrideIn) -> IssuanceRequest:
+-    raise api_error(404, "not_implemented", "限量特批尚未实现")
++    request = _load(request_id, db, lock=True)
++    _ensure_unlocked(request)
++    if request.status not in ("approved", "partially_issued"):
++        raise api_error(409, "invalid_transition", "只有待发放或部分发放的申请可以申请特批")
++    if actor.role != "approver" or not actor.qualified_reviewer:
++        raise api_error(403, "reviewer_not_qualified", "只有具资质的审批人可以限量特批")
++    if actor.id == request.requester_id:
++        raise api_error(403, "self_review_forbidden", "不能审批本人提交的限量特批")
++    item = next((row for row in request.items if row.reagent_id == data.reagent_id), None)
++    if item is None:
++        raise api_error(422, "override_reagent_not_in_request", "该试剂不在申请明细中")
++    if data.approved_quantity > item.requested_qty:
++        raise api_error(422, "override_quantity_too_large", "特批数量不能超过申请数量")
++    existing = db.execute(
++        select(LimitOverride).where(
++            LimitOverride.request_id == request.id,
++            LimitOverride.reagent_id == data.reagent_id,
++        )
++    ).scalar_one_or_none()
++    if existing is not None:
++        raise api_error(409, "override_already_exists", "该申请明细已有特批记录")
++    db.add(
++        LimitOverride(
++            request_id=request.id,
++            reagent_id=data.reagent_id,
++            approved_quantity=data.approved_quantity,
++            approver_id=actor.id,
++            comment=data.comment,
++            created_at=datetime.now(timezone.utc),
++        )
++    )
++    db.commit()
++    return _load(request.id, db)
++
++
++def _selected_lines(request: IssuanceRequest, data: IssueIn | None) -> list[tuple[RequestItem, int]]:
++    by_reagent = {item.reagent_id: item for item in request.items}
++    if data is not None and data.items is not None:
++        selected: list[tuple[RequestItem, int]] = []
++        for row in data.items:
++            item = by_reagent.get(row.reagent_id)
++            if item is None:
++                raise api_error(422, "issue_reagent_not_in_request", "该试剂不在申请明细中")
++            remaining = item.requested_qty - item.issued_qty
++            if remaining <= 0 or row.quantity > remaining:
++                raise api_error(422, "invalid_issue_quantity", "本次发放数量超过剩余申请数量")
++            selected.append((item, row.quantity))
++        if not selected:
++            raise api_error(422, "empty_issue", "至少选择一项试剂发放")
++        return sorted(selected, key=lambda pair: pair[0].reagent_id)
++    remaining_lines = [
++        (item, item.requested_qty - item.issued_qty)
++        for item in request.items
++        if item.requested_qty - item.issued_qty > 0
++    ]
++    if not remaining_lines:
++        raise api_error(409, "nothing_to_issue", "该申请没有剩余待发数量")
++    return sorted(remaining_lines, key=lambda pair: pair[0].reagent_id)
+ 
+ 
+ def issue_request(
+     db: Session, actor: User, request_id: int, data: IssueIn | None = None
+ ) -> IssuanceRequest:
+-    request = _load(request_id, db)
++    request = _load(request_id, db, lock=True)
+     if actor.role != "storekeeper":
+         raise api_error(403, "storekeeper_required", "只有库管可以发放")
+-    if request.status != "approved":
+-        raise api_error(409, "invalid_transition", "只有复核通过的申请可以发放")
++    _ensure_unlocked(request)
++    if request.status not in ("approved", "partially_issued"):
++        raise api_error(409, "invalid_transition", "只有待发放或部分发放的申请可以继续发放")
++    selected = _selected_lines(request, data)
+     now = datetime.now(timezone.utc)
+-    for item in sorted(request.items, key=lambda row: row.reagent_id):
+-        remaining = item.requested_qty - item.issued_qty
+-        if remaining <= 0:
+-            continue
+-        batches = list(
++    today = now.date()
++    start, end = _day_bounds(now)
++
++    for item, need in selected:
++        used = _daily_used(
++            db,
++            requester_id=request.requester_id,
++            reagent_id=item.reagent_id,
++            start=start,
++            end=end,
++        )
++        if used + need > item.reagent.daily_limit:
++            limit_override = db.execute(
++                select(LimitOverride).where(
++                    LimitOverride.request_id == request.id,
++                    LimitOverride.reagent_id == item.reagent_id,
++                )
++            ).scalar_one_or_none()
++            if (
++                limit_override is None
++                or item.issued_qty + need > limit_override.approved_quantity
++            ):
++                raise api_error(
++                    409,
++                    "daily_limit_exceeded",
++                    "超过每日限量，需要审批人特批",
++                    reagent_id=item.reagent_id,
++                )
++
++    for item, need in selected:
++        batch_rows = list(
+             db.scalars(
+                 select(Batch)
+-                .where(Batch.reagent_id == item.reagent_id, Batch.quantity > 0)
+-                .order_by(Batch.id)
++                .where(
++                    Batch.reagent_id == item.reagent_id,
++                    Batch.quantity > 0,
++                    Batch.expiry_date >= today,
++                )
++                .order_by(Batch.expiry_date, Batch.id)
+             ).all()
+         )
+-        for index, batch in enumerate(batches):
++        if sum(batch.quantity for batch in batch_rows) < need:
++            raise api_error(
++                409,
++                "insufficient_stock",
++                "可用库存不足",
++                reagent_id=item.reagent_id,
++            )
++        remaining = need
++        for batch in batch_rows:
+             if remaining <= 0:
+                 break
+-            before = batch.quantity
+-            take = remaining if index == len(batches) - 1 else min(remaining, before)
+-            db.execute(
+-                update(Batch)
+-                .where(Batch.id == batch.id)
+-                .values(quantity=Batch.quantity - take)
+-            )
++            take = min(remaining, batch.quantity)
++            batch.quantity -= take
++            remaining -= take
+             db.add(
+                 StockLedger(
+                     request_id=request.id,
+@@ -162,26 +305,33 @@ def issue_request(
+                     batch_id=batch.id,
+                     actor_id=actor.id,
+                     delta=-take,
+-                    balance_after=before,
++                    balance_after=batch.quantity,
+                     created_at=now,
+                 )
+             )
+-            item.issued_qty += take
+-            remaining -= take
+         if remaining > 0:
+-            raise api_error(409, "insufficient_stock", "可用库存不足", reagent_id=item.reagent_id)
+-    request.status = "issued"
++            raise api_error(
++                409,
++                "insufficient_stock",
++                "可用库存不足",
++                reagent_id=item.reagent_id,
++            )
++        item.issued_qty += need
++
++    all_done = all(item.issued_qty >= item.requested_qty for item in request.items)
++    request.status = "issued" if all_done else "partially_issued"
+     request.issued_at = now
+     db.commit()
+     return _load(request.id, db)
+ 
+ 
+ def receive_request(db: Session, actor: User, request_id: int) -> IssuanceRequest:
+-    request = _load(request_id, db)
++    request = _load(request_id, db, lock=True)
+     if request.requester_id != actor.id:
+         raise api_error(403, "requester_only", "只有申请人可以签收")
+-    if request.status not in ("approved", "partially_issued", "issued"):
+-        raise api_error(409, "invalid_transition", "当前状态不能签收")
++    _ensure_unlocked(request)
++    if request.status != "issued":
++        raise api_error(409, "invalid_transition", "只有全部发放的申请可以签收")
+     request.status = "received"
+     request.received_at = datetime.now(timezone.utc)
+     request.signed_by = actor.id
+diff --git a/web/src/components/RequestsPanel.tsx b/web/src/components/RequestsPanel.tsx
+index 98f53ce..6cc3d01 100644
+--- a/web/src/components/RequestsPanel.tsx
++++ b/web/src/components/RequestsPanel.tsx
+@@ -1,5 +1,5 @@
+ import { useEffect, useState } from "react";
+-import { api } from "../api";
++import { api, ApiError } from "../api";
+ import { ERROR_LABELS, STATUS_LABELS } from "../labels";
+ import type { IssuanceRequest, Reagent, RequestStatus, User } from "../types";
+ import { StatusBadge } from "./StatusBadge";
+@@ -77,7 +77,11 @@ export function RequestsPanel({ currentUser }: { currentUser: User }) {
+       await action();
+       await refresh(page, statusFilter);
+     } catch (caught) {
+-      setError("操作失败，请稍后重试");
++      setError(
++        caught instanceof ApiError
++          ? ERROR_LABELS[caught.code] ?? caught.message
++          : "操作失败，请稍后重试"
++      );
+     }
+   }
+ 
+@@ -220,6 +224,14 @@ export function RequestsPanel({ currentUser }: { currentUser: User }) {
+                     发放
+                   </button>
+                 ) : null}
++                {request.status === "issued" && isRequester ? (
++                  <button
++                    type="button"
++                    onClick={() => run(() => api.receiveRequest(currentUser.id, request.id))}
++                  >
++                    签收
++                  </button>
++                ) : null}
+               </div>
+             </li>
+           );
+diff --git a/web/src/components/ReviewPanel.tsx b/web/src/components/ReviewPanel.tsx
+index 9e02d13..b597d34 100644
+--- a/web/src/components/ReviewPanel.tsx
++++ b/web/src/components/ReviewPanel.tsx
+@@ -55,7 +55,9 @@ export function ReviewPanel({ currentUser }: { currentUser: User }) {
+       ) : null}
+       <ul className="card-list">
+         {requests.map((request) => {
+-          const canReview = currentUser.role === "approver" && currentUser.qualified_reviewer;
++          const isQualified = currentUser.role === "approver" && currentUser.qualified_reviewer;
++          const isSelf = currentUser.id === request.requester_id;
++          const canReview = isQualified && !isSelf;
+           return (
+             <li key={request.id} className="request-card">
+               <div className="card-head">
+@@ -88,6 +90,8 @@ export function ReviewPanel({ currentUser }: { currentUser: User }) {
+                     驳回
+                   </button>
+                 </div>
++              ) : isQualified && isSelf ? (
++                <p className="notice">不能复核本人申请</p>
+               ) : (
+                 <p className="notice">仅具资质审批人可复核</p>
+               )}
+diff --git a/web/src/labels.ts b/web/src/labels.ts
+index 72e357b..3b87826 100644
+--- a/web/src/labels.ts
++++ b/web/src/labels.ts
+@@ -2,8 +2,8 @@ import type { RequestStatus, Role } from "./types";
+ 
+ export const STATUS_LABELS: Record<RequestStatus, string> = {
+   draft: "草稿",
+-  pending_review: "已通过",
+-  approved: "待复核",
++  pending_review: "待复核",
++  approved: "待发放",
+   partially_issued: "部分发放",
+   issued: "已发放",
+   received: "已签收",

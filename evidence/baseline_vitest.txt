@@ -1,0 +1,1100 @@
+[WARN] The store at C:\Users\Hzj\AppData\Local\pnpm\store\v11 is not used because packages cannot be hard linked from it into this project. Using the store at D:\.pnpm-store\v11 instead. Set storeDir to choose the store.
+✓ Lockfile passes supply-chain policies (verified 22m ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 1.2s using pnpm v11.28.5
+
+ RUN  v2.1.9 D:/ClawHunt/deliverables/p18719-labkit-reagent-control/web
+
+ ❯ src/test/App.spec.tsx (6 tests | 4 failed) 1376ms
+   × 中文状态与角色交互 > 状态徽标使用规格规定的中文文案 11ms
+     → Unable to find an element with the text: 待复核. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"status status-pending_review"[39m
+    [36m>[39m
+      [0m已通过[0m
+    [36m</span>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × 中文状态与角色交互 > 审批人不能复核本人申请 19ms
+     → Unable to find an element with the text: 不能复核本人申请. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"复核台"[39m
+      [33mclass[39m=[32m"panel"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"panel-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0m危化品复核台[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m待复核申请由另一名具资质审批人处理[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"card-list"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"request-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card-head"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m申请 #[0m
+              [0m7[0m
+              [0m · [0m
+              [0m审批人 01[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status status-pending_review"[39m
+            [36m>[39m
+              [0m已通过[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m合成实验室1[0m
+            [0m · [0m
+            [0m本人提交的危化品[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"line-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m：[0m
+              [0m2[0m
+              [0m [0m
+              [0m瓶[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m通过[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m驳回[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   × 中文状态与角色交互 > 每日限量被拒时给出特批指引 47ms
+     → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  超过每日限量，需特批
+Received:
+  操作失败，请稍后重试
+   × 中文状态与角色交互 > 已发放申请可签收并刷新为已签收 1011ms
+     → Unable to find role="button" and name "签收"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"领用申请"[39m
+      [33mclass[39m=[32m"panel"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"panel-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0m领用申请[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m共 [0m
+            [0m1[0m
+            [0m 条申请，按创建时间倒序排列[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m状态筛选[0m
+          [36m</span>[39m
+          [36m<select[39m
+            [33maria-label[39m=[32m"状态筛选"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m全部状态[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"draft"[39m
+            [36m>[39m
+              [0m草稿[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"pending_review"[39m
+            [36m>[39m
+              [0m已通过[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"approved"[39m
+            [36m>[39m
+              [0m待复核[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"partially_issued"[39m
+            [36m>[39m
+              [0m部分发放[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"issued"[39m
+            [36m>[39m
+              [0m已发放[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"received"[39m
+            [36m>[39m
+              [0m已签收[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+      [36m</div>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"create-form"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m选择试剂[0m
+          [36m</span>[39m
+          [36m<select[39m
+            [33maria-label[39m=[32m"试剂"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"1"[39m
+            [36m>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m（[0m
+              [0m普通[0m
+              [0m [0m
+              [0m每日限量 [0m
+              [0m20[0m
+              [0m [0m
+              [0m瓶[0m
+              [0m）[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field narrow"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m数量[0m
+          [36m</span>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"数量"[39m
+            [33mmin[39m=[32m"1"[39m
+            [33mtype[39m=[32m"number"[39m
+            [33mvalue[39m=[32m"1"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field grow"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m用途备注[0m
+          [36m</span>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"备注"[39m
+            [33mmaxlength[39m=[32m"500"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0m保存草稿[0m
+        [36m</button>[39m
+      [36m</form>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"card-list"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"request-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card-head"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m申请 #[0m
+              [0m6[0m
+              [0m · [0m
+              [0m成员 01[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status status-issued"[39m
+            [36m>[39m
+              [0m已发放[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m合成实验室1[0m
+            [0m · [0m
+            [0m待签收申请[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"line-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m：申请 [0m
+              [0m2[0m
+              [0m [0m
+              [0m瓶[0m
+              [0m，已发 [0m
+              [0m1[0m
+              [0m [0m
+              [0m瓶[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"actions"[39m
+          [36m/>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"pager"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m上一页[0m
+        [36m</button>[39m
+        [36m<span>[39m
+          [0m第 [0m
+          [0m1[0m
+          [0m 页[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m下一页[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"领用申请"[39m
+      [33mclass[39m=[32m"panel"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"panel-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0m领用申请[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m共 [0m
+            [0m1[0m
+            [0m 条申请，按创建时间倒序排列[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m状态筛选[0m
+          [36m</span>[39m
+          [36m<select[39m
+            [33maria-label[39m=[32m"状态筛选"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m全部状态[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"draft"[39m
+            [36m>[39m
+              [0m草稿[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"pending_review"[39m
+            [36m>[39m
+              [0m已通过[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"approved"[39m
+            [36m>[39m
+              [0m待复核[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"partially_issued"[39m
+            [36m>[39m
+              [0m部分发放[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"issued"[39m
+            [36m>[39m
+              [0m已发放[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"received"[39m
+            [36m>[39m
+              [0m已签收[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+      [36m</div>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"create-form"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m选择试剂[0m
+          [36m</span>[39m
+          [36m<select[39m
+            [33maria-label[39m=[32m"试剂"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"1"[39m
+            [36m>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m（[0m
+              [0m普通[0m
+              [0m [0m
+              [0m每日限量 [0m
+              [0m20[0m
+              [0m [0m
+              [0m瓶[0m
+              [0m）[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field narrow"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m数量[0m
+          [36m</span>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"数量"[39m
+            [33mmin[39m=[32m"1"[39m
+            [33mtype[39m=[32m"number"[39m
+            [33mvalue[39m=[32m"1"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field grow"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m用途备注[0m
+          [36m</span>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"备注"[39m
+            [33mmaxlength[39m=[32m"500"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0m保存草稿[0m
+        [36m</button>[39m
+      [36m</form>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"card-list"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"request-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card-head"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m申请 #[0m
+              [0m6[0m
+              [0m · [0m
+              [0m成员 01[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status status-issued"[39m
+            [36m>[39m
+              [0m已发放[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m合成实验室1[0m
+            [0m · [0m
+            [0m待签收申请[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"line-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m：申请 [0m
+              [0m2[0m
+              [0m [0m
+              [0m瓶[0m
+              [0m，已发 [0m
+              [0m1[0m
+              [0m [0m
+              [0m瓶[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"actions"[39m
+          [36m/>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"pager"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m上一页[0m
+        [36m</button>[39m
+        [36m<span>[39m
+          [0m第 [0m
+          [0m1[0m
+          [0m 页[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m下一页[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 状态徽标使用规格规定的中文文案
+TestingLibraryElementError: Unable to find an element with the text: 待复核. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+  [36m<div>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"status status-pending_review"[39m
+    [36m>[39m
+      [0m已通过[0m
+    [36m</span>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/test/App.spec.tsx:184:19
+    182|     for (const [status, label] of labels) {
+    183|       const view = render(<StatusBadge status={status} />);
+    184|       expect(view.getByText(label)).toBeInTheDocument();
+       |                   ^
+    185|       view.unmount();
+    186|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 审批人不能复核本人申请
+TestingLibraryElementError: Unable to find an element with the text: 不能复核本人申请. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"复核台"[39m
+      [33mclass[39m=[32m"panel"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"panel-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0m危化品复核台[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m待复核申请由另一名具资质审批人处理[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"card-list"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"request-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card-head"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m申请 #[0m
+              [0m7[0m
+              [0m · [0m
+              [0m审批人 01[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status status-pending_review"[39m
+            [36m>[39m
+              [0m已通过[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m合成实验室1[0m
+            [0m · [0m
+            [0m本人提交的危化品[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"line-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m：[0m
+              [0m2[0m
+              [0m [0m
+              [0m瓶[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m通过[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m驳回[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/test/App.spec.tsx:201:19
+    199|     render(<ReviewPanel currentUser={reviewer} />);
+    200|     expect(await screen.findByText(/本人提交的危化品/)).toBeInTheDocum…
+    201|     expect(screen.getByText("不能复核本人申请")).toBeInTheDocument();
+       |                   ^
+    202|     expect(screen.queryByRole("button", { name: "通过" })).not.toBeInT…
+    203|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 每日限量被拒时给出特批指引
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  超过每日限量，需特批
+Received:
+  操作失败，请稍后重试
+ ❯ src/test/App.spec.tsx:220:46
+    218|     render(<RequestsPanel currentUser={keeper} />);
+    219|     fireEvent.click(await screen.findByRole("button", { name: "发放" }…
+    220|     expect(await screen.findByRole("alert")).toHaveTextContent("超过每…
+       |                                              ^
+    221|   });
+    222| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/test/App.spec.tsx > 中文状态与角色交互 > 已发放申请可签收并刷新为已签收
+TestingLibraryElementError: Unable to find role="button" and name "签收"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"领用申请"[39m
+      [33mclass[39m=[32m"panel"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"panel-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0m领用申请[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m共 [0m
+            [0m1[0m
+            [0m 条申请，按创建时间倒序排列[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m状态筛选[0m
+          [36m</span>[39m
+          [36m<select[39m
+            [33maria-label[39m=[32m"状态筛选"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m全部状态[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"draft"[39m
+            [36m>[39m
+              [0m草稿[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"pending_review"[39m
+            [36m>[39m
+              [0m已通过[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"approved"[39m
+            [36m>[39m
+              [0m待复核[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"partially_issued"[39m
+            [36m>[39m
+              [0m部分发放[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"issued"[39m
+            [36m>[39m
+              [0m已发放[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"received"[39m
+            [36m>[39m
+              [0m已签收[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+      [36m</div>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"create-form"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m选择试剂[0m
+          [36m</span>[39m
+          [36m<select[39m
+            [33maria-label[39m=[32m"试剂"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"1"[39m
+            [36m>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m（[0m
+              [0m普通[0m
+              [0m [0m
+              [0m每日限量 [0m
+              [0m20[0m
+              [0m [0m
+              [0m瓶[0m
+              [0m）[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field narrow"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m数量[0m
+          [36m</span>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"数量"[39m
+            [33mmin[39m=[32m"1"[39m
+            [33mtype[39m=[32m"number"[39m
+            [33mvalue[39m=[32m"1"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field grow"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m用途备注[0m
+          [36m</span>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"备注"[39m
+            [33mmaxlength[39m=[32m"500"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0m保存草稿[0m
+        [36m</button>[39m
+      [36m</form>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"card-list"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"request-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card-head"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m申请 #[0m
+              [0m6[0m
+              [0m · [0m
+              [0m成员 01[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status status-issued"[39m
+            [36m>[39m
+              [0m已发放[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m合成实验室1[0m
+            [0m · [0m
+            [0m待签收申请[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"line-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m：申请 [0m
+              [0m2[0m
+              [0m [0m
+              [0m瓶[0m
+              [0m，已发 [0m
+              [0m1[0m
+              [0m [0m
+              [0m瓶[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"actions"[39m
+          [36m/>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"pager"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m上一页[0m
+        [36m</button>[39m
+        [36m<span>[39m
+          [0m第 [0m
+          [0m1[0m
+          [0m 页[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m下一页[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"领用申请"[39m
+      [33mclass[39m=[32m"panel"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"panel-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0m领用申请[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m共 [0m
+            [0m1[0m
+            [0m 条申请，按创建时间倒序排列[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m状态筛选[0m
+          [36m</span>[39m
+          [36m<select[39m
+            [33maria-label[39m=[32m"状态筛选"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m全部状态[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"draft"[39m
+            [36m>[39m
+              [0m草稿[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"pending_review"[39m
+            [36m>[39m
+              [0m已通过[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"approved"[39m
+            [36m>[39m
+              [0m待复核[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"partially_issued"[39m
+            [36m>[39m
+              [0m部分发放[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"issued"[39m
+            [36m>[39m
+              [0m已发放[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"received"[39m
+            [36m>[39m
+              [0m已签收[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+      [36m</div>[39m
+      [36m<form[39m
+        [33mclass[39m=[32m"create-form"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m选择试剂[0m
+          [36m</span>[39m
+          [36m<select[39m
+            [33maria-label[39m=[32m"试剂"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"1"[39m
+            [36m>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m（[0m
+              [0m普通[0m
+              [0m [0m
+              [0m每日限量 [0m
+              [0m20[0m
+              [0m [0m
+              [0m瓶[0m
+              [0m）[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field narrow"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m数量[0m
+          [36m</span>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"数量"[39m
+            [33mmin[39m=[32m"1"[39m
+            [33mtype[39m=[32m"number"[39m
+            [33mvalue[39m=[32m"1"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"field grow"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m用途备注[0m
+          [36m</span>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"备注"[39m
+            [33mmaxlength[39m=[32m"500"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"submit"[39m
+        [36m>[39m
+          [0m保存草稿[0m
+        [36m</button>[39m
+      [36m</form>[39m
+      [36m<ul[39m
+        [33mclass[39m=[32m"card-list"[39m
+      [36m>[39m
+        [36m<li[39m
+          [33mclass[39m=[32m"request-card"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"card-head"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m申请 #[0m
+              [0m6[0m
+              [0m · [0m
+              [0m成员 01[0m
+            [36m</strong>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"status status-issued"[39m
+            [36m>[39m
+              [0m已发放[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"muted"[39m
+          [36m>[39m
+            [0m合成实验室1[0m
+            [0m · [0m
+            [0m待签收申请[0m
+          [36m</p>[39m
+          [36m<ul[39m
+            [33mclass[39m=[32m"line-list"[39m
+          [36m>[39m
+            [36m<li>[39m
+              [0mR-001[0m
+              [0m [0m
+              [0m普通试剂 01[0m
+              [0m：申请 [0m
+              [0m2[0m
+              [0m [0m
+              [0m瓶[0m
+              [0m，已发 [0m
+              [0m1[0m
+              [0m [0m
+              [0m瓶[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"actions"[39m
+          [36m/>[39m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"pager"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m上一页[0m
+        [36m</button>[39m
+        [36m<span>[39m
+          [0m第 [0m
+          [0m1[0m
+          [0m 页[0m
+        [36m</span>[39m
+        [36m<button[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m下一页[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/test/App.spec.tsx:239:40
+    237|     });
+    238|     render(<RequestsPanel currentUser={member} />);
+    239|     const receiveButton = await screen.findByRole("button", { name: "…
+       |                                        ^
+    240|     fireEvent.click(receiveButton);
+    241|     expect(await screen.findByText("已签收")).toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  22:48:52
+   Duration  19.93s (transform 188ms, setup 7.07s, collect 276ms, tests 1.38s, environment 10.23s, prepare 547ms)
+

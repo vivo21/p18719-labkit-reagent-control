@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-12-28T14:40:31.792Z",
+  "web_base": "http://127.0.0.1:5273",
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "assertions": [
+    {
+      "name": "中文主标题可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "待复核单显示正确文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "复核通过后队列清空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库存看板含危化品行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "效期预警含紧急等级",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "草稿保存后在列表回显",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "普通试剂提交后为待发放",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库管发放后状态为已发放",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "申请人签收后状态为已签收",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "签收后无后续操作按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "四张截图哈希互不相同",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "evidence/ui/02-review-pending.png",
+      "caption": "审批人 18 打开复核台：危化品申请处于待复核，显示通过与驳回",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "5d076c1ff9bc770760f768285bc3949db7f40e90e6b5b8b32a68f53c170296be"
+    },
+    {
+      "file": "evidence/ui/03-inventory.png",
+      "caption": "库存看板：52 种试剂、120 个批次的可用量与过期量",
+      "width": 1440,
+      "height": 2867,
+      "sha256": "62893faf5f3c26dc8612b9fba3f47c770e8da12ff21acab9d38d48c0e95c54fe"
+    },
+    {
+      "file": "evidence/ui/04-expiry-alerts.png",
+      "caption": "效期预警：三十天内到期批次，七天内标为紧急",
+      "width": 1440,
+      "height": 1998,
+      "sha256": "66fb1d1529b5a9af01a3125914ce242357eb9ea74ab61a70c7a96c1c973d24d8"
+    },
+    {
+      "file": "evidence/ui/01-request-flow-received.png",
+      "caption": "申请人 1 的领用申请完成草稿、提交、库管发放与签收，签收后操作锁定",
+      "width": 1440,
+      "height": 1232,
+      "sha256": "833b022f5243a8acc017840ca890b23a3fd93eac52544cd9771c9f1a53e52f89"
+    }
+  ],
+  "result": "passed"
+}
