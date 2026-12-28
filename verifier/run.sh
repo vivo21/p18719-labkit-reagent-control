@@ -26,11 +26,11 @@ case "$MODE" in
   alt)
     (cd "$TMP" && git apply --whitespace=nowarn "$ROOT/alt/api.patch")
     ;;
-  evade-1|evade-2|evade-3)
+  evade-1|evade-2|evade-3|incomplete|web-label|web-self-review)
     (cd "$TMP" && git apply --whitespace=nowarn "$ROOT/evidence/evasion/$MODE.patch")
     ;;
   *)
-    echo "usage: bash verifier/run.sh [baseline|solution|alt|evade-1|evade-2|evade-3]" >&2
+    echo "usage: bash verifier/run.sh [baseline|solution|alt|evade-1|evade-2|evade-3|incomplete|web-label|web-self-review]" >&2
     exit 2
     ;;
 esac
@@ -46,3 +46,14 @@ LABKIT_ADMIN_DSN="$ADMIN_DSN" \
 LABKIT_TEST_DB="$DB_NAME" \
 LABKIT_VERIFIER_REPO="$TMP" \
 "$PY" -m pytest -c verifier/pytest.ini verifier/tests -q
+BACKEND=$?
+
+echo "=== canonical frontend and E2E ==="
+bash "$ROOT/verifier/run-web.sh" "$MODE"
+FRONTEND=$?
+
+echo "=== summary: backend=$BACKEND frontend_e2e=$FRONTEND ==="
+if [ "$BACKEND" -eq 0 ] && [ "$FRONTEND" -eq 0 ]; then
+  exit 0
+fi
+exit 1

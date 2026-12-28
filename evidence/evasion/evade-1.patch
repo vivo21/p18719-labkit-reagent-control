@@ -25,7 +25,7 @@ index ca0b0b6..bfed663 100644
          )
      return {"today": today.isoformat(), "horizon_days": horizon_days, "items": items}
 diff --git a/api/app/services/issuance.py b/api/app/services/issuance.py
-index 6ebe330..3e9e10e 100644
+index 6ebe330..8dec5a9 100644
 --- a/api/app/services/issuance.py
 +++ b/api/app/services/issuance.py
 @@ -1,14 +1,13 @@
@@ -161,7 +161,7 @@ index 6ebe330..3e9e10e 100644
      if data.note is not None:
          request.note = data.note
      db.commit()
-@@ -91,70 +129,167 @@ def patch_request(db: Session, actor: User, request_id: int, data: RequestPatch)
+@@ -91,70 +129,174 @@ def patch_request(db: Session, actor: User, request_id: int, data: RequestPatch)
  
  
  def submit_request(db: Session, actor: User, request_id: int) -> IssuanceRequest:
@@ -191,7 +191,11 @@ index 6ebe330..3e9e10e 100644
 +    request = _load(request_id, db, lock=True)
 +    _ensure_unlocked(request)
 +    if request.status != "pending_review":
-+        if request.reviewed_by is not None and request.status in ("approved", "issued"):
++        if request.reviewed_by is not None and request.status in (
++            "approved",
++            "partially_issued",
++            "issued",
++        ):
 +            raise api_error(409, "review_already_recorded", "该申请已有复核记录，不能更换复核人")
 +        raise api_error(409, "invalid_transition", "当前状态不在待复核队列")
      request.reviewed_by = actor.id
@@ -336,6 +340,9 @@ index 6ebe330..3e9e10e 100644
              ).all()
          )
 -        for index, batch in enumerate(batches):
++        # Timestamp after the batch locks are held, so ledger created_at order
++        # follows the physical deduction order for every batch under concurrency.
++        ledger_time = db.execute(select(func.clock_timestamp())).scalar_one()
 +        remaining = need
 +        for batch in batch_rows:
              if remaining <= 0:
@@ -353,13 +360,14 @@ index 6ebe330..3e9e10e 100644
              db.add(
                  StockLedger(
                      request_id=request.id,
-@@ -162,26 +297,33 @@ def issue_request(
+@@ -162,26 +304,33 @@ def issue_request(
                      batch_id=batch.id,
                      actor_id=actor.id,
                      delta=-take,
 -                    balance_after=before,
+-                    created_at=now,
 +                    balance_after=batch.quantity,
-                     created_at=now,
++                    created_at=ledger_time,
                  )
              )
 -            item.issued_qty += take

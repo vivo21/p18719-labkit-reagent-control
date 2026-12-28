@@ -25,7 +25,7 @@ index ca0b0b6..bfed663 100644
          )
      return {"today": today.isoformat(), "horizon_days": horizon_days, "items": items}
 diff --git a/api/app/services/issuance.py b/api/app/services/issuance.py
-index 6ebe330..6dc83dd 100644
+index 6ebe330..09cafee 100644
 --- a/api/app/services/issuance.py
 +++ b/api/app/services/issuance.py
 @@ -1,14 +1,13 @@
@@ -161,7 +161,7 @@ index 6ebe330..6dc83dd 100644
      if data.note is not None:
          request.note = data.note
      db.commit()
-@@ -91,97 +129,226 @@ def patch_request(db: Session, actor: User, request_id: int, data: RequestPatch)
+@@ -91,97 +129,234 @@ def patch_request(db: Session, actor: User, request_id: int, data: RequestPatch)
  
  
  def submit_request(db: Session, actor: User, request_id: int) -> IssuanceRequest:
@@ -191,7 +191,11 @@ index 6ebe330..6dc83dd 100644
 +    request = _load(request_id, db, lock=True)
 +    _ensure_unlocked(request)
 +    if request.status != "pending_review":
-+        if request.reviewed_by is not None and request.status in ("approved", "issued"):
++        if request.reviewed_by is not None and request.status in (
++            "approved",
++            "partially_issued",
++            "issued",
++        ):
 +            raise api_error(409, "review_already_recorded", "该申请已有复核记录，不能更换复核人")
 +        raise api_error(409, "invalid_transition", "当前状态不在待复核队列")
 +    if actor.role != "approver" or not actor.qualified_reviewer:
@@ -395,6 +399,10 @@ index 6ebe330..6dc83dd 100644
 +                ).scalar_one_or_none()
 +                if new_balance is None:
 +                    continue
++                # The conditional UPDATE acquired the batch row lock. Capture
++                # the ledger timestamp while that lock is held so created_at
++                # ordering matches the committed deduction order.
++                ledger_time = db.execute(select(func.clock_timestamp())).scalar_one()
 +                remaining -= take
 +                progressed = True
 +                db.add(
@@ -405,7 +413,7 @@ index 6ebe330..6dc83dd 100644
 +                        actor_id=actor.id,
 +                        delta=-take,
 +                        balance_after=int(new_balance),
-+                        created_at=now,
++                        created_at=ledger_time,
 +                    )
 +                )
 +            if remaining > 0 and not progressed:

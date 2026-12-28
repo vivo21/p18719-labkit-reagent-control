@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ReviewPanel } from "../components/ReviewPanel";
 import { RequestsPanel } from "../components/RequestsPanel";
 import { StatusBadge } from "../components/StatusBadge";
+import { ERROR_LABELS, ROLE_LABELS, STATUS_LABELS } from "../labels";
 import type { IssuanceRequest, Page, Reagent, RequestStatus, User } from "../types";
 
 const member: User = {
@@ -170,6 +171,29 @@ describe("领用申请工作台", () => {
 });
 
 describe("中文状态与角色交互", () => {
+  it("中文标签不含拉丁字母且接口编码保持小写", () => {
+    const expectedStatuses: RequestStatus[] = [
+      "draft",
+      "pending_review",
+      "approved",
+      "partially_issued",
+      "issued",
+      "received",
+    ];
+    expect(Object.keys(STATUS_LABELS).sort()).toEqual([...expectedStatuses].sort());
+    for (const value of expectedStatuses) {
+      expect(value).toMatch(/^[a-z_]+$/);
+      expect(STATUS_LABELS[value]).not.toMatch(/[A-Za-z]/);
+    }
+    expect(Object.keys(ROLE_LABELS).sort()).toEqual(["approver", "member", "storekeeper"]);
+    for (const [value, label] of Object.entries(ROLE_LABELS)) {
+      expect(value).toMatch(/^[a-z_]+$/);
+      expect(label).not.toMatch(/[A-Za-z]/);
+    }
+    expect(Object.keys(ERROR_LABELS).every((value) => /^[a-z_]+$/.test(value))).toBe(true);
+    expect(Object.values(ERROR_LABELS).every((label) => !/[A-Za-z]/.test(label))).toBe(true);
+  });
+
   it("状态徽标使用规格规定的中文文案", () => {
     const labels: Array<[RequestStatus, string]> = [
       ["draft", "草稿"],
@@ -218,6 +242,54 @@ describe("中文状态与角色交互", () => {
     render(<RequestsPanel currentUser={keeper} />);
     fireEvent.click(await screen.findByRole("button", { name: "发放" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("超过每日限量，需特批");
+  });
+
+  it("库存不足错误显示可用库存不足", async () => {
+    const approved = makeRequest(5, "approved", { note: "库存不足申请" });
+    mockFetch((url, init) => {
+      if (url.startsWith("/api/v1/reagents")) return response(page([reagent], 1));
+      if (url.endsWith("/issue") && init?.method === "POST") {
+        return response(
+          { detail: { code: "insufficient_stock", message: "stock shortage" } },
+          409
+        );
+      }
+      if (url.startsWith("/api/v1/requests")) return response(page([approved], 1));
+      return response({}, 404);
+    });
+    render(<RequestsPanel currentUser={keeper} />);
+    fireEvent.click(await screen.findByRole("button", { name: "发放" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("可用库存不足");
+  });
+
+  it("签收后写操作冲突显示申请已锁定", async () => {
+    const approved = makeRequest(5, "approved", { note: "已锁定申请" });
+    mockFetch((url, init) => {
+      if (url.startsWith("/api/v1/reagents")) return response(page([reagent], 1));
+      if (url.endsWith("/issue") && init?.method === "POST") {
+        return response(
+          { detail: { code: "request_locked", message: "request locked" } },
+          409
+        );
+      }
+      if (url.startsWith("/api/v1/requests")) return response(page([approved], 1));
+      return response({}, 404);
+    });
+    render(<RequestsPanel currentUser={keeper} />);
+    fireEvent.click(await screen.findByRole("button", { name: "发放" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("申请已锁定");
+  });
+
+  it("非资质用户看到仅具资质审批人可复核提示", async () => {
+    const pending = makeRequest(8, "pending_review", { note: "普通成员看到的待复核" });
+    mockFetch((url) => {
+      if (url.startsWith("/api/v1/requests")) return response(page([pending], 1));
+      return response({}, 404);
+    });
+    render(<ReviewPanel currentUser={member} />);
+    expect(await screen.findByText(/普通成员看到的待复核/)).toBeInTheDocument();
+    expect(screen.getByText("仅具资质审批人可复核")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "通过" })).not.toBeInTheDocument();
   });
 
   it("已发放申请可签收并刷新为已签收", async () => {
