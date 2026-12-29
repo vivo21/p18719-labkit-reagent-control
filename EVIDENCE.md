@@ -1,6 +1,6 @@
 # 验收证据与第 2 版自查说明
 
-本文件记录第 1 轮独立审查 D1–D7 修复后的实际运行结果。完整原始输出在 [`evidence/`](evidence)；复现命令均从仓库根目录开始。冻结阶段的最终交付 commit、远程审查分支与交付 SHA 见工作台 `selfcheck.md` / `delivery.json`；本仓库不把自身 commit SHA 写进被该 commit 跟踪的文件里。
+本文件记录第 1 轮独立审查 D1–D7 修复后的实际运行结果与第 2 轮独立复审结论。完整原始输出在 [`evidence/`](evidence)；复现命令均从仓库根目录开始。第 2 轮独立复审于 2026-12-29T00:34:43+08:00 完成，受审 commit 为 `649b7845a95d2b0524ce6e1e2378d408e1bf7953`，结论 pass；复审记录与证据索引见 [`REVIEW_LOG.md`](REVIEW_LOG.md) 与本文件 §3.4。交付 commit、远程分支与交付 SHA 见工作台 `selfcheck.md` / `delivery.json`；文中出现的 `649b7845…` 是第 2 轮受审与平台交付的代码 commit，本仓库不在被提交的文件里写该文件所在 commit 自身的 SHA。
 
 ## 1. 实测环境
 
@@ -146,13 +146,25 @@ replay mismatch rows|batches: 0|0
 
 `d1_solution_concurrency_loops.txt` 与 `d1_alt_concurrency_loops.txt` 各 10 次 `1 passed`（`test_c4_twenty_concurrent_issues_do_not_oversell`），验证锁后时间戳不再产生 5 次内偶发重放错序。版本和许可证见 `evidence/versions.txt`。
 
+### 3.4 第 2 轮独立复审记录（2026-12-29）
+
+- 受审版本：`649b7845a95d2b0524ce6e1e2378d408e1bf7953`（`main` 与 `review-p18719` 同一 commit；也是平台提交交付的代码 commit）。
+- 复核日期：2026-12-29T00:34:43+08:00。
+- 复核执行者：工作台独立审查 Agent（AI，与实现方/执行方不同会话、不同上下文，非实现方；人员/模型标识脱敏）。
+- 结论：pass，0 项缺陷。
+- 受审交付文件 SHA-256：`af305381caeb1ca2033006ac06ab25ebd65f7c6659c4b139be4e837d94683318`（工作台 `delivery.json`）。
+- 证据位置：工作台交付记录 `review.json`、`review.md`（第 2 轮；第 1 轮 fail 记录保留在 `history/` 与 `review-tmp/`）；本仓库 [`REVIEW_LOG.md`](REVIEW_LOG.md)、[`evidence/solution_verifier.txt`](evidence/solution_verifier.txt)、[`evidence/alt_verifier.txt`](evidence/alt_verifier.txt)、[`evidence/d1_solution_concurrency_loops.txt`](evidence/d1_solution_concurrency_loops.txt)、[`evidence/d1_alt_concurrency_loops.txt`](evidence/d1_alt_concurrency_loops.txt)、[`evidence/seed_replay.txt`](evidence/seed_replay.txt)、[`evidence/ui/manifest.json`](evidence/ui/manifest.json)。
+- 复核结论摘要（原始报告见上列位置）：solution 与 alt 各后端 45 passed、canonical Vitest 10 passed、E2E 41 断言/17 图；baseline 33 failed/12 passed；incomplete 5 failed/40 passed；evade-1/2/3 分别 4/2/1 failed；前端 baseline 6 failed/4 passed、web-label 与 web-self-review 各 1 failed/9 passed；seed 500 行重放 0 错序；独立并发重放用例对 solution/alt 各重复 10 次全过。
+- 从受审版到交付版：代码无变更（同一 commit `649b7845…`）。本文件与 `REVIEW_LOG.md` 是复审通过、交付提交之后新增的文档提交，不改变 `api/`、`web/`、`verifier/`、`solution/`、`alt/` 及既有 `evidence/` 测试输出。
+- 重要边界：上述复审是独立 AI 审查，不是人类工程师签字，不能替代平台 AC3 的“verifier 由工程师独立设计复核”。AC3 的人类独立工程师复核尚未完成，待外部独立工程师按 [`REVIEW_LOG.md`](REVIEW_LOG.md) 末节复核并留痕；在取得该记录前，不将 AC3 表述为已满足。
+
 ## 4. AC 逐条证据（对应平台 5 条）
 
 | AC | 判定 | 证据 |
 |---|---|---|
 | AC1 完整 FastAPI + React 题，说明/初始 workspace/参考解/verifier 齐全 | 满足（执行方自查） | `TASK.md`、`trajectory.md`、`api/`、`web/`、`solution/fix.patch`、`alt/fix.patch`、9 文件 45 例 verifier、seed 可重放、参考/alt 均 45 passed |
 | AC2 环境独立启动且稳定复现 | 满足（执行方自查） | 独立 PostgreSQL 17.6 + Alembic + seed + uvicorn/Vite；`verifier/run.sh` 临时导出/建库/临时端口；两个正确实现全过；并发重放各 10 次通过；`npm ci` 185 packages |
-| AC3 verifier 独立覆盖功能与回归（适用时交互） | 满足（执行方自查） | 后端黑盒 + 独立 SQL oracle；45 例含 C1–C6 和 seed；canonical 前端 10 例与 canonical Edge E2E 41 断言；候选工作区测试/config/package 不参与判分；全量结果见 evidence |
+| AC3 verifier 独立覆盖功能与回归（适用时交互） | 自动化覆盖已具备；第 2 轮独立 AI 复审 pass；**真人工程师独立复核待完成** | 后端黑盒 + 独立 SQL oracle；45 例含 C1–C6 和 seed；canonical 前端 10 例与 canonical Edge E2E 41 断言；候选工作区测试/config/package 不参与判分；全量结果见 evidence；第 2 轮独立复审见 §3.4 与 `REVIEW_LOG.md`；AC3 要求的人类独立工程师复核记录尚未取得（AI 审查不能替代真人签字） |
 | AC4 不完整/规避失败、不同正确实现通过 | 满足（执行方自查） | solution（行锁）/alt（条件 UPDATE）45/45；baseline 33F/12P；evade-1 4F、evade-2 2F、evade-3 1F、incomplete 5F；web-label/web-self-review 前端 1F/9P 且 E2E 失败 |
 | AC5 来源与授权说明 | 满足（执行方自查） | `SOURCES.md`、`evidence/versions.txt`、全合成数据、29 wheel 清单、无外部真实数据/凭证 |
 
@@ -183,4 +195,5 @@ replay mismatch rows|batches: 0|0
 - 离线 wheel 是 29 个 wheel 的文件名/SHA-256 清单，不把二进制体积放入 git；`api/wheelhouse.txt` 顶部给出生成/离线安装命令。
 - E2E 需要 `web/node_modules`（按 `package-lock.json` 安装）；独立 harness 使用真实临时数据库/API/Vite，不依赖手动先启动服务。手动 `npm run e2e` 默认仍用 8207/5273，可用 `LABKIT_WEB_BASE`/`LABKIT_EDGE` 覆盖。
 - `verifier/run.sh` 在没有 `web/node_modules` 时会在网页阶段报错并退出，README/TASK 已写明先 `npm ci`；这不是测试跳过，也不会用 `allow_unchecked` 绕过。
-- 最终冻结阶段未推 `main`、未 POST `/solution`；待第 2 轮独立审查通过后由工作台发布阶段执行。
+- 第 2 轮独立复审（独立审查 Agent，AI）已于 2026-12-29T00:34:43+08:00 在受审 commit `649b7845a95d2b0524ce6e1e2378d408e1bf7953` 上 pass（0 缺陷），随后该 commit 已推送到 `main` 与 `review-p18719` 并作为平台交付提交；从受审版到交付版代码无变更。记录与证据索引见 [`REVIEW_LOG.md`](REVIEW_LOG.md)。
+- 尚未完成：平台 AC3 要求的真人独立工程师复核与签批。第 2 轮复审由独立审查 Agent（AI）完成，不是人类工程师，不能替代真人复核；当前没有可公开的真人工程师复审记录，不伪造、不代签。待办步骤、命令与期望结果见 [`REVIEW_LOG.md`](REVIEW_LOG.md) 第 4 节。
